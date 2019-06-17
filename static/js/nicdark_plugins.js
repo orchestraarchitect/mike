@@ -83,8 +83,8 @@ var i=t(this.document[0].activeElement).closest("li"),s=this.tabs.index(i),n=!0;
     //typed
 	$(".nicdark_typed").typed({
 	    stringsElement: $('.nicdark_typed_strings'),
-	    typeSpeed: 100,
-	    backDelay: 500,
+	    typeSpeed: 200,
+	    backDelay: 1000,
 	    loop: true,
 	    contentType: 'html',
 	    loopCount: false
