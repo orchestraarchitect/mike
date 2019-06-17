@@ -165,11 +165,11 @@ h5,
 h6,
 .nicdark_first_font,
 .nicdark_datepicker .ui-datepicker-title {
-  font-family: "Josefin Sans", sans-serif;
+  font-family: "Open Sans", sans-serif;
 }
 
 p, a, input, label, .nicdark_second_font, .nicdark_datepicker, textarea {
-  font-family: "Amatic SC", sans-serif;
+  font-family: "Amaranth", sans-serif;
 }
 
 .nicdark_third_font {
@@ -1623,7 +1623,7 @@ table {
 .nicdark_navigation_1 li a {
   color: #fff;
   font-size: 16px;
-  font-family: "Josefin Sans";
+  font-family: "Open Sans";
 }
 
 .nicdark_navigation_1 > ul li:hover > ul.nicdark_sub_menu {
@@ -1730,7 +1730,7 @@ table {
 .nicdark_navigation_2 li a {
   color: #fff;
   font-size: 16px;
-  font-family: "Josefin Sans";
+  font-family: "Open Sans";
 }
 
 .nicdark_navigation_2 > ul li:hover > ul.nicdark_sub_menu {
@@ -1791,7 +1791,7 @@ table {
 .nicdark_navigation_2_sidebar li a {
   color: #fff;
   font-size: 16px;
-  font-family: "Josefin Sans";
+  font-family: "Open Sans";
 }
 
 .nicdark_navigation_2_sidebar li > a {
@@ -1899,7 +1899,7 @@ table {
 .nicdark_navigation_3 li a {
   color: #727475;
   font-size: 16px;
-  font-family: "Josefin Sans";
+  font-family: "Open Sans";
 }
 
 .nicdark_navigation_3 > ul li:hover > ul.nicdark_sub_menu {
@@ -1960,7 +1960,7 @@ table {
 .nicdark_navigation_3_sidebar li a {
   color: #fff;
   font-size: 16px;
-  font-family: "Josefin Sans";
+  font-family: "Open Sans";
 }
 
 .nicdark_navigation_3_sidebar li > a {
@@ -2068,7 +2068,7 @@ table {
 .nicdark_navigation_4 li a {
   color: #727475;
   font-size: 16px;
-  font-family: "Josefin Sans";
+  font-family: "Open Sans";
 }
 
 .nicdark_navigation_4 > ul li:hover > ul.nicdark_sub_menu {
@@ -2129,7 +2129,7 @@ table {
 .nicdark_navigation_4_sidebar li a {
   color: #fff;
   font-size: 16px;
-  font-family: "Josefin Sans";
+  font-family: "Open Sans";
 }
 
 .nicdark_navigation_4_sidebar li > a {
@@ -2237,11 +2237,16 @@ table {
 .nicdark_navigation_5 li a {
   color: #fff;
   font-size: 16px;
-  font-family: "Josefin Sans";
+  font-family: "Open Sans";
+}
+
+.nicdark_navigation_5 li a:hover {
+  text-decoration: underline;
 }
 
 .nicdark_navigation_5 > ul li:hover > ul.nicdark_sub_menu {
   display: block;
+  text-decoration: underline;
 }
 
 .nicdark_navigation_5 > ul li > ul.nicdark_sub_menu {
@@ -2298,7 +2303,7 @@ table {
 .nicdark_navigation_5_sidebar li a {
   color: #fff;
   font-size: 16px;
-  font-family: "Josefin Sans";
+  font-family: "Open Sans";
 }
 
 .nicdark_navigation_5_sidebar li > a {
@@ -2440,6 +2445,17 @@ table {
   animation: blink 0.7s infinite;
 }
 
+@keyframes blink {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
 @-webkit-keyframes blink {
   0% {
     opacity: 1;
@@ -2495,7 +2511,7 @@ table {
 }
 
 .ui-tooltip {
-  font-family: "Amatic SC", sans-serif;
+  font-family: "Amaranth", sans-serif;
   z-index: 99;
   background-color: #444;
   border-radius: 3px;
