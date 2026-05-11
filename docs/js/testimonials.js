@@ -63,6 +63,8 @@
         dot.className = 'tc-dot' + (i === 0 ? ' tc-dot--active' : '');
         dot.setAttribute('aria-label', (i + 1) + '. yoruma git');
         dot.setAttribute('data-index', i);
+        dot.setAttribute('role', 'tab');
+        dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
         dots.appendChild(dot);
       });
 
@@ -81,6 +83,7 @@
 
       dots.forEach(function (dot, i) {
         dot.classList.toggle('tc-dot--active', i === idx);
+        dot.setAttribute('aria-selected', i === idx ? 'true' : 'false');
       });
     },
 
@@ -154,21 +157,27 @@
   // ─── Review Form (star rating interaction) ──────────────────────────────────
 
   function initReviewForm() {
+    var starsRow = document.querySelector('.rf-stars-row');
     var stars = document.querySelectorAll('.rf-star');
     var ratingInput = document.getElementById('rf-rating-value');
-    if (!stars.length || !ratingInput) return;
+    if (!starsRow || !stars.length || !ratingInput) return;
+
+    // Delegate to container so inter-star movement never causes a reset flash
+    starsRow.addEventListener('mouseover', function (e) {
+      var star = e.target.closest('.rf-star');
+      if (!star) return;
+      var val = parseInt(star.getAttribute('data-value'), 10);
+      highlightStars(val);
+    });
+
+    starsRow.addEventListener('mouseleave', function (e) {
+      // Only reset when the pointer truly leaves the row, not when moving between stars
+      if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest('.rf-stars-row')) return;
+      var current = parseInt(ratingInput.value, 10) || 0;
+      highlightStars(current);
+    });
 
     stars.forEach(function (star) {
-      star.addEventListener('mouseenter', function () {
-        var val = parseInt(this.getAttribute('data-value'), 10);
-        highlightStars(val);
-      });
-
-      star.addEventListener('mouseleave', function () {
-        var current = parseInt(ratingInput.value, 10) || 0;
-        highlightStars(current);
-      });
-
       star.addEventListener('click', function () {
         var val = parseInt(this.getAttribute('data-value'), 10);
         ratingInput.value = val;
