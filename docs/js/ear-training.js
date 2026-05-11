@@ -250,6 +250,9 @@
       els.replayBtn.disabled  = (s !== 'answering' && s !== 'answered');
       els.nextBtn.disabled    = (s !== 'answered');
 
+      var diffLocked = (s === 'playing');
+      els.diffBtns.forEach(function (b) { b.disabled = diffLocked; });
+
       var chips = els.choices.querySelectorAll('.et-chip');
 
       if (s === 'playing') {
