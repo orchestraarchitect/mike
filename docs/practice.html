@@ -44,7 +44,8 @@
         transition: background .2s, color .2s;
     }
     .et-diff-btn--active { background: #e8a317; color: #fff; }
-    .et-diff-btn:hover:not(.et-diff-btn--active) { background: #fdf3e0; }
+    .et-diff-btn:hover:not(.et-diff-btn--active):not(:disabled) { background: #fdf3e0; }
+    .et-diff-btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .et-score-bar {
         display: flex;
         align-items: center;
@@ -135,7 +136,7 @@
                         <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
                         <li><a href="classes.html">CLASSES</a></li>
                         <li><a href="contact.html">CONTACT</a></li>
-                        <li><a href="#">PRACTICE</a></li>
+                        <li><a href="practice.html" aria-current="page">PRACTICE</a></li>
                     </ul>
                 </div>
 
@@ -167,7 +168,7 @@
                                     <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
                                     <li><a href="classes.html">CLASSES</a></li>
                                     <li><a href="contact.html">CONTACT</a></li>
-                                    <li><a href="#">PRACTICE</a></li>
+                                    <li><a href="practice.html" aria-current="page">PRACTICE</a></li>
                                 </ul>
                             </div>
                             <div class="nicdark_section nicdark_height_10"></div>
@@ -283,7 +284,7 @@
                                 <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
                                 <li><a href="classes.html">CLASSES</a></li>
                                 <li><a href="contact.html">CONTACT</a></li>
-                                <li><a href="#">PRACTICE</a></li>
+                                <li><a href="practice.html" aria-current="page">PRACTICE</a></li>
                             </ul>
                         </div>
                     </div>
