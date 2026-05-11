@@ -1,0 +1,137 @@
+(function () {
+  'use strict';
+
+  // ─── Helpers ─────────────────────────────────────────────────────────────────
+
+  function validateEmail(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+  }
+
+  function setError(field, msg) {
+    var wrap = field.parentNode;
+    var err = wrap ? wrap.querySelector('.cf-error') : null;
+    if (err) err.textContent = msg;
+    field.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearError(field) {
+    var wrap = field.parentNode;
+    var err = wrap ? wrap.querySelector('.cf-error') : null;
+    if (err) err.textContent = '';
+    field.removeAttribute('aria-invalid');
+  }
+
+  function validateField(field) {
+    var val = field.value.trim();
+    if (!val) {
+      setError(field, 'Bu alan zorunludur.');
+      return false;
+    }
+    if (field.type === 'email' && !validateEmail(val)) {
+      setError(field, 'Geçerli bir e-posta adresi girin.');
+      return false;
+    }
+    clearError(field);
+    return true;
+  }
+
+  // ─── Contact Form Handler ─────────────────────────────────────────────────────
+
+  function initContactForm(formId, successId, errorId) {
+    var form = document.getElementById(formId);
+    if (!form) return;
+
+    var successBox = document.getElementById(successId);
+    var errorBox = document.getElementById(errorId);
+    var submitBtn = form.querySelector('[data-cf-submit]');
+
+    var fields = form.querySelectorAll('input[required], select[required], textarea[required]');
+
+    fields.forEach(function (field) {
+      field.addEventListener('blur', function () { validateField(field); });
+      field.addEventListener('input', function () {
+        var wrap = field.parentNode;
+        var err = wrap ? wrap.querySelector('.cf-error') : null;
+        if (err && err.textContent) validateField(field);
+      });
+      field.addEventListener('change', function () {
+        var wrap = field.parentNode;
+        var err = wrap ? wrap.querySelector('.cf-error') : null;
+        if (err && err.textContent) validateField(field);
+      });
+    });
+
+    function validateAll() {
+      var valid = true;
+      fields.forEach(function (field) {
+        if (!validateField(field)) valid = false;
+      });
+      return valid;
+    }
+
+    function setLoading(loading) {
+      if (!submitBtn) return;
+      submitBtn.disabled = loading;
+      submitBtn.textContent = loading ? 'Gönderiliyor...' : 'SEND NOW';
+    }
+
+    function showError(msg) {
+      if (!errorBox) return;
+      var msgEl = errorBox.querySelector('.cf-error-msg');
+      if (msgEl) msgEl.textContent = msg || 'Bir hata oluştu. Lütfen tekrar deneyin.';
+      errorBox.style.display = 'block';
+    }
+
+    var retryBtn = errorBox ? errorBox.querySelector('.cf-retry-btn') : null;
+    if (retryBtn) {
+      retryBtn.addEventListener('click', function () {
+        errorBox.style.display = 'none';
+      });
+    }
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validateAll()) return;
+
+      setLoading(true);
+      if (errorBox) errorBox.style.display = 'none';
+
+      var formData = new FormData(form);
+
+      fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      })
+        .then(function (res) {
+          if (res.ok) {
+            form.style.display = 'none';
+            if (successBox) successBox.style.display = 'block';
+          } else {
+            return res.json().then(function (data) {
+              showError(data.errors ? data.errors.map(function (e) { return e.message; }).join(', ') : null);
+            });
+          }
+        })
+        .catch(function () {
+          showError(null);
+        })
+        .then(function () {
+          setLoading(false);
+        });
+    });
+  }
+
+  // ─── Boot ─────────────────────────────────────────────────────────────────────
+
+  function ready(fn) {
+    if (document.readyState !== 'loading') { fn(); }
+    else { document.addEventListener('DOMContentLoaded', fn); }
+  }
+
+  ready(function () {
+    initContactForm('quick-contact-form', 'quick-contact-success', 'quick-contact-error');
+    initContactForm('contact-form', 'contact-form-success', 'contact-form-error');
+  });
+
+}());
