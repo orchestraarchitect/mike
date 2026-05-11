@@ -35,6 +35,62 @@
     <link rel="apple-touch-icon" sizes="114x114" href="img/favicon/apple-touch-icon-114x114.png">
     <!--END FAVICONS-->
 
+    <style>
+    /* ── Review Form ── */
+    .rf-stars-row { display: flex; gap: 6px; margin-bottom: 10px; }
+    .rf-star {
+        font-size: 32px;
+        color: #ccc;
+        cursor: pointer;
+        transition: color .15s;
+        background: none;
+        border: none;
+        padding: 0;
+        line-height: 1;
+    }
+    .rf-star--hover, .rf-star--selected { color: #e8a317; }
+    #review-success {
+        display: none;
+        background: #f0f9f0;
+        border: 1px solid #a3d9a3;
+        color: #2e7d32;
+        border-radius: 4px;
+        padding: 20px;
+        text-align: center;
+        font-size: 16px;
+    }
+    .rf-form-group { margin-bottom: 16px; }
+    .rf-form-group label { display: block; font-weight: 600; margin-bottom: 5px; color: #333; }
+    .rf-form-group input,
+    .rf-form-group select,
+    .rf-form-group textarea {
+        width: 100%;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 3px;
+        font-size: 14px;
+        font-family: inherit;
+        box-sizing: border-box;
+        transition: border-color .2s;
+    }
+    .rf-form-group input:focus,
+    .rf-form-group select:focus,
+    .rf-form-group textarea:focus { outline: none; border-color: #e8a317; }
+    .rf-submit {
+        background: #e8a317;
+        color: #fff;
+        border: none;
+        padding: 12px 32px;
+        font-size: 15px;
+        font-weight: 700;
+        border-radius: 3px;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        transition: background .2s;
+    }
+    .rf-submit:hover { background: #c98a10; }
+    </style>
 
 </head>
 
@@ -422,6 +478,93 @@
             <div class="nicdark_section nicdark_height_60"></div>
         </div>
 
+        <!--start REVIEW FORM-->
+        <div class="nicdark_section nicdark_bg_f1f1f1">
+
+            <div class="nicdark_section nicdark_height_60"></div>
+
+            <div class="nicdark_container nicdark_clearfix">
+
+                <div class="grid grid_12 nicdark_text_align_center">
+                    <h6 class="nicdark_second_font nicdark_bg_orange nicdark_padding_5 nicdark_border_radius_3 nicdark_color_white nicdark_display_inline_block">SEN DE YORUM BIRAK</h6>
+                    <div class="nicdark_section nicdark_height_10"></div>
+                    <h2><strong>Deneyimini Paylaş</strong></h2>
+                    <div class="nicdark_section nicdark_height_5"></div>
+                    <p>Yorumun onaylandıktan sonra sitemizde yayınlanacaktır.</p>
+                    <div class="nicdark_section nicdark_height_30"></div>
+                </div>
+
+                <div class="grid grid_2"></div>
+
+                <div class="grid grid_8">
+
+                    <div class="nicdark_section nicdark_bg_white nicdark_padding_40 nicdark_box_sizing_border_box">
+
+                        <div id="review-success">
+                            <p><strong>Yorumun gözden geçirildikten sonra yayınlanacak. Teşekkürler!</strong></p>
+                        </div>
+
+                        <form id="review-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+
+                            <input type="hidden" id="rf-rating-value" name="rating" value="">
+
+                            <div class="rf-form-group">
+                                <label>Puanınız <span style="color:#e8a317">*</span></label>
+                                <div class="rf-stars-row" role="group" aria-label="Yıldız puanı seç">
+                                    <button type="button" class="rf-star" data-value="1" aria-label="1 yıldız">&#9733;</button>
+                                    <button type="button" class="rf-star" data-value="2" aria-label="2 yıldız">&#9733;</button>
+                                    <button type="button" class="rf-star" data-value="3" aria-label="3 yıldız">&#9733;</button>
+                                    <button type="button" class="rf-star" data-value="4" aria-label="4 yıldız">&#9733;</button>
+                                    <button type="button" class="rf-star" data-value="5" aria-label="5 yıldız">&#9733;</button>
+                                </div>
+                            </div>
+
+                            <div class="rf-form-group">
+                                <label for="rf-name">Ad Soyad <span style="color:#e8a317">*</span></label>
+                                <input type="text" id="rf-name" name="name" required placeholder="Adınız ve soyadınız">
+                            </div>
+
+                            <div class="rf-form-group">
+                                <label for="rf-email">E-posta <span style="color:#e8a317">*</span></label>
+                                <input type="email" id="rf-email" name="email" required placeholder="E-posta adresiniz (yayınlanmaz)">
+                            </div>
+
+                            <div class="rf-form-group">
+                                <label for="rf-instrument">Ders / Enstrüman</label>
+                                <select id="rf-instrument" name="instrument">
+                                    <option value="">-- Seçin --</option>
+                                    <option value="Piyano">Piyano</option>
+                                    <option value="Gitar">Gitar</option>
+                                    <option value="Keman">Keman</option>
+                                    <option value="Davul">Davul</option>
+                                    <option value="Şan">Şan</option>
+                                    <option value="Bas Gitar">Bas Gitar</option>
+                                    <option value="Diğer">Diğer</option>
+                                </select>
+                            </div>
+
+                            <div class="rf-form-group">
+                                <label for="rf-comment">Yorumunuz <span style="color:#e8a317">*</span></label>
+                                <textarea id="rf-comment" name="comment" rows="5" required minlength="30" placeholder="En az 30 karakter..."></textarea>
+                            </div>
+
+                            <button type="submit" class="rf-submit">Yorum Gönder</button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+                <div class="grid grid_2"></div>
+
+            </div>
+
+            <div class="nicdark_section nicdark_height_60"></div>
+
+        </div>
+        <!--end REVIEW FORM-->
+
 
 
 
@@ -485,6 +628,7 @@
     </div>
     <!--js-->
     <script src="js/nicdark_plugins.js" type="text/javascript"></script>
+    <script src="js/testimonials.js" type="text/javascript"></script>
 
 </body>
 

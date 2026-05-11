@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Ayşe Y.",
+    "avatar": "img/avatar/avatar-chef-1.png",
+    "rating": 5,
+    "text": "Mike hocayla 2 yıldır piyano çalışıyorum ve her geçen gün kendimi çok daha iyi hissediyorum. Sabırlı, anlayışlı ve öğrenciye özel bir program hazırlıyor. Kesinlikle tavsiye ederim!",
+    "instrument": "Piyano",
+    "date": "2025-12-01"
+  },
+  {
+    "name": "Mehmet K.",
+    "avatar": "img/avatar/avatar-chef-2.png",
+    "rating": 5,
+    "text": "Gitar derslerinde öğrendiğim teknikler sayesinde kısa sürede büyük ilerleme kaydettim. Mike hoca hem teorik hem pratik anlamda harika bir öğretmen.",
+    "instrument": "Gitar",
+    "date": "2025-11-15"
+  },
+  {
+    "name": "Zeynep A.",
+    "avatar": "img/avatar/avatar-chef-3.png",
+    "rating": 5,
+    "text": "Keman derslerine 6 ay önce başladım. Daha önce hiç müzik aletine dokunmamıştım ama Mike hocanın rehberliğiyle artık kendi melodilerimi çalabiliyorum. Muhteşem bir deneyim!",
+    "instrument": "Keman",
+    "date": "2025-10-20"
+  },
+  {
+    "name": "Can B.",
+    "avatar": "img/avatar/avatar-chef-4.png",
+    "rating": 4,
+    "text": "Davul derslerinde öğrendiğim ritim teknikleri sayesinde arkadaşlarımla band kurdum. Mike hocanın eğlenceli ders ortamı motivasyonumu her zaman yüksek tutuyor.",
+    "instrument": "Davul",
+    "date": "2025-09-05"
+  },
+  {
+    "name": "Selin T.",
+    "avatar": "img/avatar/avatar-chef-5.png",
+    "rating": 5,
+    "text": "Şan derslerinde sesimi doğru kullanmayı öğrendim. Mike hoca her öğrencinin seviyesine göre program yapıyor ve sürekli motive ediyor. Harika bir öğretmen!",
+    "instrument": "Şan",
+    "date": "2025-08-18"
+  }
+]
