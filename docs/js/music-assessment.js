@@ -1,6 +1,8 @@
 (function () {
   'use strict';
 
+  // Widget uses English to match site-wide language change in commit 276a286
+
   var STORAGE_KEY = 'musicAssessmentResult';
   var TOTAL_STEPS = 5;
 
@@ -21,12 +23,13 @@
       id: 'instrument',
       question: 'Which instrument interests you most?',
       options: [
-        { value: 'Gitar',   label: 'Guitar / Bass',      icon: '🎸' },
-        { value: 'Piyano',  label: 'Piano / Keys',        icon: '🎹' },
-        { value: 'Davul',   label: 'Drums',               icon: '🥁' },
-        { value: 'Vokal',   label: 'Voice / Singing',     icon: '🎤' },
-        { value: 'Ukulele', label: 'Ukulele',             icon: '🪕' },
-        { value: 'Harmoni', label: 'Harmony / Theory',    icon: '🎵' }
+        { value: 'Gitar',   label: 'Guitar',             icon: '🎸' },
+        { value: 'Bas',     label: 'Bass',               icon: '🎸' },
+        { value: 'Piyano',  label: 'Piano / Keys',       icon: '🎹' },
+        { value: 'Davul',   label: 'Drums',              icon: '🥁' },
+        { value: 'Vokal',   label: 'Voice / Singing',    icon: '🎤' },
+        { value: 'Ukulele', label: 'Ukulele',            icon: '🪕' },
+        { value: 'Harmoni', label: 'Harmony / Theory',   icon: '🎵' }
       ]
     },
     {
@@ -62,9 +65,11 @@
   ];
 
   // ─── Instrument label map (value → English display) ───────────────────────
+  // Values match trial.js INSTRUMENTS array for pre-population compatibility
 
   var INSTRUMENT_LABELS = {
     'Gitar':   'Guitar',
+    'Bas':     'Bass',
     'Piyano':  'Piano',
     'Davul':   'Drums',
     'Vokal':   'Voice',
@@ -85,6 +90,8 @@
           state.answers = parsed.answers;
           if (parsed.completed) {
             state.step = TOTAL_STEPS + 1;
+          } else if (typeof parsed.step === 'number' && parsed.step >= 1 && parsed.step <= TOTAL_STEPS) {
+            state.step = parsed.step;
           }
         }
       }
@@ -93,7 +100,7 @@
 
   function saveState(extra) {
     try {
-      var data = { answers: state.answers };
+      var data = { answers: state.answers, step: state.step };
       if (extra) {
         for (var k in extra) {
           if (Object.prototype.hasOwnProperty.call(extra, k)) data[k] = extra[k];
