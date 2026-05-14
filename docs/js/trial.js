@@ -44,6 +44,19 @@
 
   var state = loadState();
 
+  // Pre-populate instrument from music assessment if no instrument chosen yet
+  if (!state.instrument) {
+    try {
+      var assessmentRaw = localStorage.getItem('musicAssessmentResult');
+      if (assessmentRaw) {
+        var assessment = JSON.parse(assessmentRaw);
+        if (assessment && assessment.instrument && INSTRUMENTS.indexOf(assessment.instrument) !== -1) {
+          state.instrument = assessment.instrument;
+        }
+      }
+    } catch (e) { /* ignore */ }
+  }
+
   // ─── Validation ───────────────────────────────────────────────────────────────
 
   function isStep1Valid() {
