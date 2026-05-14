@@ -61,7 +61,7 @@
         // Dot
         var dot = document.createElement('button');
         dot.className = 'tc-dot' + (i === 0 ? ' tc-dot--active' : '');
-        dot.setAttribute('aria-label', (i + 1) + '. yoruma git');
+        dot.setAttribute('aria-label', 'Go to testimonial ' + (i + 1));
         dot.setAttribute('data-index', i);
         dot.setAttribute('role', 'tab');
         dot.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
@@ -202,13 +202,13 @@
 
       var rating = parseInt(ratingInput.value, 10);
       if (!rating || rating < 1) {
-        alert('Lütfen bir yıldız puanı seçin.');
+        alert('Please select a star rating.');
         return;
       }
 
       var comment = document.getElementById('rf-comment').value.trim();
       if (comment.length < 30) {
-        alert('Yorumunuz en az 30 karakter olmalıdır.');
+        alert('Your review must be at least 30 characters.');
         return;
       }
 
@@ -225,12 +225,12 @@
             document.getElementById('review-success').style.display = 'block';
           } else {
             return res.json().then(function (data) {
-              alert(data.errors ? data.errors.map(function (e) { return e.message; }).join(', ') : 'Bir hata oluştu. Lütfen tekrar deneyin.');
+              alert(data.errors ? data.errors.map(function (e) { return e.message; }).join(', ') : 'An error occurred. Please try again.');
             });
           }
         })
         .catch(function () {
-          alert('Bir hata oluştu. Lütfen tekrar deneyin.');
+          alert('An error occurred. Please try again.');
         });
     });
   }
