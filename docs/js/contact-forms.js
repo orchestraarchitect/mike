@@ -24,11 +24,11 @@
   function validateField(field) {
     var val = field.value.trim();
     if (!val) {
-      setError(field, 'Bu alan zorunludur.');
+      setError(field, 'This field is required.');
       return false;
     }
     if (field.type === 'email' && !validateEmail(val)) {
-      setError(field, 'Geçerli bir e-posta adresi girin.');
+      setError(field, 'Please enter a valid email address.');
       return false;
     }
     clearError(field);
@@ -72,13 +72,13 @@
     function setLoading(loading) {
       if (!submitBtn) return;
       submitBtn.disabled = loading;
-      submitBtn.textContent = loading ? 'Gönderiliyor...' : 'SEND NOW';
+      submitBtn.textContent = loading ? 'Sending...' : 'SEND NOW';
     }
 
     function showError(msg) {
       if (!errorBox) return;
       var msgEl = errorBox.querySelector('.cf-error-msg');
-      if (msgEl) msgEl.textContent = msg || 'Bir hata oluştu. Lütfen tekrar deneyin.';
+      if (msgEl) msgEl.textContent = msg || 'An error occurred. Please try again.';
       errorBox.style.display = 'block';
     }
 
