@@ -89,9 +89,18 @@
       });
     }
 
+    var isClientSideOnly = form.action.indexOf('YOUR_FORM_ID') !== -1 || !form.action || form.action === '#';
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       if (!validateAll()) return;
+
+      if (isClientSideOnly) {
+        form.reset();
+        if (errorBox) errorBox.style.display = 'none';
+        if (successBox) successBox.style.display = 'block';
+        return;
+      }
 
       setLoading(true);
       if (errorBox) errorBox.style.display = 'none';
@@ -105,7 +114,7 @@
       })
         .then(function (res) {
           if (res.ok) {
-            form.style.display = 'none';
+            form.reset();
             if (successBox) successBox.style.display = 'block';
           } else {
             return res.json().then(function (data) {
