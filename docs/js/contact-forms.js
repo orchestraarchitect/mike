@@ -114,6 +114,7 @@
         form.reset();
         if (errorBox) errorBox.style.display = 'none';
         if (successBox) successBox.style.display = 'block';
+        if (window.MikeToast) window.MikeToast.show('success', "Message sent — we'll be in touch.");
         return;
       }
 
@@ -131,14 +132,17 @@
           if (res.ok) {
             form.reset();
             if (successBox) successBox.style.display = 'block';
+            if (window.MikeToast) window.MikeToast.show('success', "Message sent — we'll be in touch.");
           } else {
             return res.json().then(function (data) {
               showError(data.errors ? data.errors.map(function (e) { return e.message; }).join(', ') : null);
+              if (window.MikeToast) window.MikeToast.show('error', "Couldn't send. Please try again or email us directly.");
             });
           }
         })
         .catch(function () {
           showError(null);
+          if (window.MikeToast) window.MikeToast.show('error', "Couldn't send. Please try again or email us directly.");
         })
         .then(function () {
           setLoading(false);

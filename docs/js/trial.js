@@ -442,6 +442,7 @@
           var success = document.getElementById('trial-success');
           if (success) success.style.display = 'block';
           clearState();
+          if (window.MikeToast) window.MikeToast.show('success', "Message sent — we'll be in touch.");
         } else {
           return res.json().then(function (data) {
             var msg = (data.errors && data.errors.length)
@@ -449,12 +450,14 @@
               : 'Bir hata oluştu. Lütfen tekrar deneyin.';
             if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
             if (btnNext) { btnNext.disabled = false; btnNext.textContent = 'Rezervasyonu Onayla'; }
+            if (window.MikeToast) window.MikeToast.show('error', "Couldn't send. Please try again or email us directly.");
           });
         }
       })
       .catch(function () {
         if (errEl) { errEl.textContent = 'Bağlantı hatası. Lütfen tekrar deneyin.'; errEl.style.display = 'block'; }
         if (btnNext) { btnNext.disabled = false; btnNext.textContent = 'Rezervasyonu Onayla'; }
+        if (window.MikeToast) window.MikeToast.show('error', "Couldn't send. Please try again or email us directly.");
       });
   }
 
