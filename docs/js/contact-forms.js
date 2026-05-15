@@ -7,11 +7,16 @@
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
   }
 
+  function validatePhone(val) {
+    return /^\d{7,15}$/.test(val);
+  }
+
   function setError(field, msg) {
     var wrap = field.parentNode;
     var err = wrap ? wrap.querySelector('.cf-error') : null;
     if (err) err.textContent = msg;
     field.setAttribute('aria-invalid', 'true');
+    field.classList.add('cf-field--error');
   }
 
   function clearError(field) {
@@ -19,16 +24,26 @@
     var err = wrap ? wrap.querySelector('.cf-error') : null;
     if (err) err.textContent = '';
     field.removeAttribute('aria-invalid');
+    field.classList.remove('cf-field--error');
   }
 
   function validateField(field) {
     var val = field.value.trim();
+    var name = field.name;
     if (!val) {
       setError(field, 'This field is required.');
       return false;
     }
     if (field.type === 'email' && !validateEmail(val)) {
       setError(field, 'Please enter a valid email address.');
+      return false;
+    }
+    if ((name === 'name' || name === 'surname') && val.length < 2) {
+      setError(field, 'Please enter at least 2 characters.');
+      return false;
+    }
+    if (name === 'phone' && !validatePhone(val)) {
+      setError(field, 'Please enter a valid phone number (7–15 digits).');
       return false;
     }
     clearError(field);
