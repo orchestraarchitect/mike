@@ -214,6 +214,131 @@
     @media (max-width: 400px) {
         .ma-options { grid-template-columns: 1fr; }
     }
+
+    /* ── Hero Trial CTA Button ── */
+    .hero-cta-trial {
+        display: inline-block;
+        background: #e8a317;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        padding: 14px 36px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 10px;
+        box-shadow: 0 4px 18px rgba(232, 163, 23, 0.5);
+        transition: background .2s, transform .15s, box-shadow .2s;
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+    }
+    .hero-cta-trial:hover {
+        background: #c98b0e;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(232, 163, 23, 0.6);
+    }
+    .hero-tagline {
+        color: rgba(255,255,255,0.88);
+        font-size: 17px;
+        line-height: 1.6;
+        margin: 18px 0 24px;
+        font-family: 'Amaranth', sans-serif;
+        display: block;
+    }
+
+    /* ── Trial Conversion Banner ── */
+    .trial-banner {
+        text-align: center;
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+    .trial-banner-eyebrow {
+        display: inline-block;
+        background: #e8a317;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 5px 16px;
+        border-radius: 3px;
+        margin-bottom: 20px;
+        font-family: 'Open Sans', sans-serif;
+    }
+    .trial-banner-heading {
+        color: #fff;
+        font-size: 42px;
+        line-height: 1.2;
+        margin-bottom: 16px;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 700;
+    }
+    .trial-banner-desc {
+        color: rgba(255,255,255,0.82);
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 560px;
+        margin: 0 auto 36px;
+        font-family: 'Amaranth', sans-serif;
+    }
+    .trial-banner-btn {
+        display: inline-block;
+        background: #e8a317;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+        padding: 18px 52px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        box-shadow: 0 6px 22px rgba(232, 163, 23, 0.5);
+        transition: background .2s, transform .15s, box-shadow .2s;
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+    }
+    .trial-banner-btn:hover {
+        background: #c98b0e;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(232, 163, 23, 0.55);
+    }
+    .trial-banner-note {
+        display: block;
+        color: rgba(255,255,255,0.55);
+        font-size: 13px;
+        margin-top: 16px;
+        letter-spacing: .5px;
+        font-family: 'Amaranth', sans-serif;
+    }
+    .trial-banner-perks {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        margin-bottom: 36px;
+        flex-wrap: wrap;
+    }
+    .trial-banner-perk {
+        color: rgba(255,255,255,0.78);
+        font-size: 14px;
+        font-family: 'Amaranth', sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+    .trial-banner-perk::before {
+        content: '✓';
+        color: #4caf50;
+        font-weight: 700;
+        font-size: 16px;
+    }
+    @media (max-width: 768px) {
+        .trial-banner-heading { font-size: 28px; }
+        .trial-banner-desc { font-size: 16px; }
+        .trial-banner-btn { padding: 15px 36px; font-size: 15px; }
+        .trial-banner-perks { gap: 16px; }
+        .hero-tagline { font-size: 15px; }
+    }
     </style>
 
 </head>
@@ -359,6 +484,9 @@
                             </div>
                             <!--END typed words-->
 
+                            <span class="hero-tagline">Your first lesson is completely free — no commitment, no credit card.</span>
+
+                            <a class="hero-cta-trial" href="trial.html">Book Your Free Trial</a>
                             <a class="nicdark_display_inline_block nicdark_margin_left_0 nicdark_text_align_center nicdark_box_sizing_border_box nicdark_color_white nicdark_border_2_solid_white nicdark_first_font nicdark_padding_10_20 nicdark_border_radius_3 nicdark_margin_10"
                                 href="aboutUs.html">ABOUT SCHOOL</a>
                             <a class="nicdark_display_inline_block nicdark_text_align_center nicdark_box_sizing_border_box nicdark_color_white nicdark_border_2_solid_white  nicdark_first_font nicdark_padding_10_20 nicdark_border_radius_3 nicdark_margin_10"
@@ -501,6 +629,21 @@
                 </div>
             </div>
             <!--end FEATURES-->
+
+            <!--start TRIAL BANNER-->
+            <div class="trial-banner">
+                <span class="trial-banner-eyebrow">Limited Spots Available</span>
+                <h2 class="trial-banner-heading">Start Your Musical Journey Today</h2>
+                <p class="trial-banner-desc">Experience what it's like to learn with one of the Bay Area's most experienced music teachers. Your first lesson is completely free.</p>
+                <div class="trial-banner-perks">
+                    <span class="trial-banner-perk">No experience needed</span>
+                    <span class="trial-banner-perk">All instruments welcome</span>
+                    <span class="trial-banner-perk">No credit card required</span>
+                </div>
+                <a href="trial.html" class="trial-banner-btn">Book My Free Trial Lesson</a>
+                <span class="trial-banner-note">Takes less than 2 minutes to book &nbsp;·&nbsp; Cancel anytime</span>
+            </div>
+            <!--end TRIAL BANNER-->
 
             <div class="nicdark_section nicdark_height_50"></div>
 
