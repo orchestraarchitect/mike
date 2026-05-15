@@ -73,7 +73,7 @@
     var phone = (state.phone || '').trim();
     return name.length >= 2 &&
            /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) &&
-           /^[\d\s\-\+\(\)]{7,15}$/.test(phone);
+           /^\d{7,15}$/.test(phone);
   }
 
   function isCurrentStepValid() {
@@ -369,17 +369,23 @@
     var msg = '';
 
     if (fieldName === 'name') {
-      if (val.length < 2) msg = 'Ad Soyad en az 2 karakter olmalıdır.';
+      if (!val) msg = 'Ad Soyad zorunludur.';
+      else if (val.length < 2) msg = 'Ad Soyad en az 2 karakter olmalıdır.';
     } else if (fieldName === 'email') {
       if (!val) msg = 'Email adresi zorunludur.';
       else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) msg = 'Geçerli bir email adresi girin.';
     } else if (fieldName === 'phone') {
       if (!val) msg = 'Telefon numarası zorunludur.';
-      else if (!/^[\d\s\-\+\(\)]{7,15}$/.test(val)) msg = 'Geçerli bir telefon numarası girin (7-15 karakter).';
+      else if (!/^\d{7,15}$/.test(val)) msg = 'Geçerli bir telefon numarası girin (7-15 rakam).';
     }
 
     errEl.textContent = msg;
     errEl.style.display = msg ? 'block' : 'none';
+    if (msg) {
+      el.setAttribute('aria-invalid', 'true');
+    } else {
+      el.removeAttribute('aria-invalid');
+    }
   }
 
   function bindStep3() {

@@ -235,6 +235,11 @@
         color: #e53935;
         margin-top: 4px;
     }
+    .trial-field-group input[aria-invalid="true"],
+    .trial-field-group textarea[aria-invalid="true"] {
+        border-color: #e53935;
+        background: #fff8f8;
+    }
 
     /* Summary table */
     .trial-summary-table {
@@ -507,7 +512,7 @@
                         </div>
                         <div class="trial-field-group">
                             <label for="trial-phone">Telefon *</label>
-                            <input type="tel" id="trial-phone" name="phone" placeholder="+90 5xx xxx xx xx" autocomplete="tel">
+                            <input type="tel" id="trial-phone" name="phone" placeholder="5xxxxxxxxx" autocomplete="tel">
                             <span class="trial-error" id="trial-error-phone"></span>
                         </div>
                         <div class="trial-field-group">

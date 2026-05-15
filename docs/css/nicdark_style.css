@@ -2737,6 +2737,14 @@ table {
   }
 }
 
+/* Field-level real-time validation */
+input.cf-field--error,
+textarea.cf-field--error,
+select.cf-field--error {
+  border-color: #c0392b !important;
+  background-color: #fff8f8 !important;
+}
+
 /* 12 TOAST NOTIFICATIONS -------------------------------------------------- */
 
 #toast-container {
