@@ -114,6 +114,7 @@
         form.reset();
         if (errorBox) errorBox.style.display = 'none';
         if (successBox) successBox.style.display = 'block';
+        if (window.Toast) window.Toast.show('Message sent — we\'ll be in touch.', 'success');
         return;
       }
 
@@ -131,14 +132,17 @@
           if (res.ok) {
             form.reset();
             if (successBox) successBox.style.display = 'block';
+            if (window.Toast) window.Toast.show('Message sent — we\'ll be in touch.', 'success');
           } else {
             return res.json().then(function (data) {
               showError(data.errors ? data.errors.map(function (e) { return e.message; }).join(', ') : null);
+              if (window.Toast) window.Toast.show('Couldn\'t send. Please try again or email us directly.', 'error');
             });
           }
         })
         .catch(function () {
           showError(null);
+          if (window.Toast) window.Toast.show('Couldn\'t send. Please try again or email us directly.', 'error');
         })
         .then(function () {
           setLoading(false);

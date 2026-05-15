@@ -441,6 +441,7 @@
           document.getElementById('trial-nav').style.display = 'none';
           var success = document.getElementById('trial-success');
           if (success) success.style.display = 'block';
+          if (window.Toast) window.Toast.show('Rezervasyon gönderildi — en kısa sürede sizinle iletişime geçeceğiz.', 'success');
           clearState();
         } else {
           return res.json().then(function (data) {
@@ -449,12 +450,14 @@
               : 'Bir hata oluştu. Lütfen tekrar deneyin.';
             if (errEl) { errEl.textContent = msg; errEl.style.display = 'block'; }
             if (btnNext) { btnNext.disabled = false; btnNext.textContent = 'Rezervasyonu Onayla'; }
+            if (window.Toast) window.Toast.show('Gönderilemedi. Lütfen tekrar deneyin veya bize doğrudan ulaşın.', 'error');
           });
         }
       })
       .catch(function () {
         if (errEl) { errEl.textContent = 'Bağlantı hatası. Lütfen tekrar deneyin.'; errEl.style.display = 'block'; }
         if (btnNext) { btnNext.disabled = false; btnNext.textContent = 'Rezervasyonu Onayla'; }
+        if (window.Toast) window.Toast.show('Gönderilemedi. Lütfen tekrar deneyin veya bize doğrudan ulaşın.', 'error');
       });
   }
 
