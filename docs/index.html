@@ -29,6 +29,318 @@
     <link rel="apple-touch-icon" sizes="114x114" href="img/favicon/apple-touch-icon-114x114.png">
     <!--END FAVICONS-->
 
+    <style>
+    /* ── Testimonials Carousel ── */
+    #testimonials-carousel { position: relative; overflow: hidden; }
+    .tc-track { position: relative; min-height: 260px; }
+    .tc-card {
+        display: none;
+        text-align: center;
+        padding: 30px 20px;
+        animation: tcFadeIn .4s ease;
+    }
+    .tc-card--active { display: block; }
+    @keyframes tcFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    .tc-avatar-wrap { display: inline-block; margin-bottom: 14px; }
+    .tc-avatar {
+        width: 72px; height: 72px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #e8a317;
+    }
+    .tc-stars { margin-bottom: 10px; font-size: 22px; }
+    .tc-star { color: #ddd; }
+    .tc-star--filled { color: #e8a317; }
+    .tc-text {
+        font-style: italic;
+        color: #555;
+        max-width: 640px;
+        margin: 0 auto 14px;
+        line-height: 1.7;
+    }
+    .tc-author { color: #333; font-size: 15px; }
+    .tc-instrument { color: #e8a317; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+    .tc-controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 18px;
+    }
+    .tc-arrow {
+        background: none;
+        border: 2px solid #e8a317;
+        color: #e8a317;
+        width: 38px; height: 38px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+        line-height: 1;
+        transition: background .2s, color .2s;
+    }
+    .tc-arrow:hover { background: #e8a317; color: #fff; }
+    #tc-dots { display: flex; gap: 8px; }
+    .tc-dot {
+        width: 10px; height: 10px;
+        border-radius: 50%;
+        border: none;
+        background: #ccc;
+        cursor: pointer;
+        padding: 0;
+        transition: background .2s;
+    }
+    .tc-dot--active { background: #e8a317; }
+
+    /* ── Music Assessment Widget ── */
+    .ma-widget {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 24px;
+        font-family: 'Open Sans', sans-serif;
+    }
+    .ma-widget-header { text-align: center; margin-bottom: 32px; }
+    .ma-widget-title { font-size: 32px; font-weight: 700; color: #333; margin-bottom: 8px; }
+    .ma-widget-subtitle { color: #777; font-size: 16px; margin: 0; }
+    .ma-progress-wrap { margin-bottom: 32px; text-align: center; }
+    .ma-progress {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 8px;
+    }
+    .ma-progress-dot {
+        width: 16px; height: 16px;
+        border-radius: 50%;
+        background: #e0e0e0;
+        flex-shrink: 0;
+        transition: background .2s;
+    }
+    .ma-progress-dot--done   { background: #4caf50; }
+    .ma-progress-dot--active { background: #68B78C; box-shadow: 0 0 0 3px rgba(104,183,140,.25); }
+    .ma-progress-line { flex: 1; max-width: 60px; height: 2px; background: #e0e0e0; margin: 0 4px; }
+    .ma-progress-label { color: #999; font-size: 13px; margin: 0; }
+    .ma-panel { display: none; }
+    .ma-panel--active { display: block; animation: maFadeIn .3s ease; }
+    @keyframes maFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .ma-question { font-size: 20px; font-weight: 600; color: #333; margin-bottom: 20px; text-align: center; }
+    .ma-options {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+    .ma-option {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 16px 12px;
+        background: #fff;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: border-color .2s, background .2s;
+        text-align: center;
+    }
+    .ma-option:hover { border-color: #68B78C; background: #f1faf5; }
+    .ma-option--selected { border-color: #4caf50; background: #e8f5e9; }
+    .ma-option--selected .ma-option-label { color: #2e7d32; }
+    .ma-option-icon { font-size: 28px; margin-bottom: 8px; }
+    .ma-option-label { font-size: 14px; font-weight: 600; color: #333; line-height: 1.3; }
+    .ma-option-desc { font-size: 12px; color: #888; margin-top: 4px; line-height: 1.4; }
+    .ma-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 24px;
+        gap: 12px;
+    }
+    .ma-btn {
+        padding: 12px 28px;
+        border-radius: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background .2s, opacity .2s;
+        border: none;
+    }
+    .ma-btn:disabled { opacity: .4; cursor: default; }
+    .ma-btn--primary { background: #4caf50; color: #fff; }
+    .ma-btn--primary:hover:not(:disabled) { background: #388e3c; }
+    .ma-btn--secondary { background: transparent; border: 2px solid #ccc; color: #555; }
+    .ma-btn--secondary:hover:not(:disabled) { border-color: #999; color: #333; }
+    .ma-result-panel { text-align: center; padding: 20px 0; }
+    .ma-result-icon { font-size: 48px; margin-bottom: 12px; }
+    .ma-result-heading { font-size: 22px; font-weight: 700; color: #333; margin-bottom: 16px; }
+    .ma-result-badge {
+        display: inline-block;
+        background: #4caf50;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        padding: 12px 28px;
+        border-radius: 30px;
+        margin-bottom: 16px;
+    }
+    .ma-result-desc { color: #666; font-size: 15px; max-width: 480px; margin: 0 auto 24px; line-height: 1.7; }
+    .ma-result-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .ma-book-btn {
+        display: inline-block;
+        background: #68B78C;
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+        padding: 14px 32px;
+        border-radius: 4px;
+        text-decoration: none;
+        transition: background .2s;
+    }
+    .ma-book-btn:hover { background: #4a9a73; color: #fff; }
+    .ma-restart-btn {
+        background: transparent;
+        border: 2px solid #ccc;
+        color: #777;
+        padding: 12px 24px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 14px;
+        transition: border-color .2s, color .2s;
+    }
+    .ma-restart-btn:hover { border-color: #999; color: #444; }
+    @media (max-width: 600px) {
+        .ma-options { grid-template-columns: 1fr 1fr; }
+        .ma-widget-title { font-size: 24px; }
+        .ma-question { font-size: 17px; }
+    }
+    @media (max-width: 400px) {
+        .ma-options { grid-template-columns: 1fr; }
+    }
+
+    /* ── Hero Trial CTA Button ── */
+    .hero-cta-trial {
+        display: inline-block;
+        background: #e8a317;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        padding: 14px 36px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin: 10px;
+        box-shadow: 0 4px 18px rgba(232, 163, 23, 0.5);
+        transition: background .2s, transform .15s, box-shadow .2s;
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+    }
+    .hero-cta-trial:hover {
+        background: #c98b0e;
+        color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 24px rgba(232, 163, 23, 0.6);
+    }
+    .hero-tagline {
+        color: rgba(255,255,255,0.88);
+        font-size: 17px;
+        line-height: 1.6;
+        margin: 18px 0 24px;
+        font-family: 'Amaranth', sans-serif;
+        display: block;
+    }
+
+    /* ── Trial Conversion Banner ── */
+    .trial-banner {
+        text-align: center;
+        padding: 80px 20px;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    }
+    .trial-banner-eyebrow {
+        display: inline-block;
+        background: #e8a317;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 5px 16px;
+        border-radius: 3px;
+        margin-bottom: 20px;
+        font-family: 'Open Sans', sans-serif;
+    }
+    .trial-banner-heading {
+        color: #fff;
+        font-size: 42px;
+        line-height: 1.2;
+        margin-bottom: 16px;
+        font-family: 'Open Sans', sans-serif;
+        font-weight: 700;
+    }
+    .trial-banner-desc {
+        color: rgba(255,255,255,0.82);
+        font-size: 18px;
+        line-height: 1.7;
+        max-width: 560px;
+        margin: 0 auto 36px;
+        font-family: 'Amaranth', sans-serif;
+    }
+    .trial-banner-btn {
+        display: inline-block;
+        background: #e8a317;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 700;
+        padding: 18px 52px;
+        border-radius: 4px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        box-shadow: 0 6px 22px rgba(232, 163, 23, 0.5);
+        transition: background .2s, transform .15s, box-shadow .2s;
+        text-decoration: none;
+        font-family: 'Open Sans', sans-serif;
+    }
+    .trial-banner-btn:hover {
+        background: #c98b0e;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(232, 163, 23, 0.55);
+    }
+    .trial-banner-note {
+        display: block;
+        color: rgba(255,255,255,0.55);
+        font-size: 13px;
+        margin-top: 16px;
+        letter-spacing: .5px;
+        font-family: 'Amaranth', sans-serif;
+    }
+    .trial-banner-perks {
+        display: flex;
+        justify-content: center;
+        gap: 32px;
+        margin-bottom: 36px;
+        flex-wrap: wrap;
+    }
+    .trial-banner-perk {
+        color: rgba(255,255,255,0.78);
+        font-size: 14px;
+        font-family: 'Amaranth', sans-serif;
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+    .trial-banner-perk::before {
+        content: '✓';
+        color: #4caf50;
+        font-weight: 700;
+        font-size: 16px;
+    }
+    @media (max-width: 768px) {
+        .trial-banner-heading { font-size: 28px; }
+        .trial-banner-desc { font-size: 16px; }
+        .trial-banner-btn { padding: 15px 36px; font-size: 15px; }
+        .trial-banner-perks { gap: 16px; }
+        .hero-tagline { font-size: 15px; }
+    }
+    </style>
+
 </head>
 
 <body id="start_nicdark_framework">
@@ -52,6 +364,8 @@
                         <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
                         <li><a href="classes.html">CLASSES</a></li>
                         <li><a href="contact.html">CONTACT</a></li>
+                        <li><a href="trial.html">FREE TRIAL</a></li>
+                        <li><a href="practice.html">PRACTICE</a></li>
                     </ul>
                 </div>
 
@@ -83,6 +397,8 @@
                                     <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
                                     <li><a href="classes.html">CLASSES</a></li>
                                     <li><a href="contact.html">CONTACT</a></li>
+                                    <li><a href="trial.html">FREE TRIAL</a></li>
+                                    <li><a href="practice.html">PRACTICE</a></li>
                                 </ul>
                             </div>
                             <div class="nicdark_section nicdark_height_10"></div>
@@ -168,6 +484,9 @@
                             </div>
                             <!--END typed words-->
 
+                            <span class="hero-tagline">Your first lesson is completely free — no commitment, no credit card.</span>
+
+                            <a class="hero-cta-trial" href="trial.html">Book Your Free Trial</a>
                             <a class="nicdark_display_inline_block nicdark_margin_left_0 nicdark_text_align_center nicdark_box_sizing_border_box nicdark_color_white nicdark_border_2_solid_white nicdark_first_font nicdark_padding_10_20 nicdark_border_radius_3 nicdark_margin_10"
                                 href="aboutUs.html">ABOUT SCHOOL</a>
                             <a class="nicdark_display_inline_block nicdark_text_align_center nicdark_box_sizing_border_box nicdark_color_white nicdark_border_2_solid_white  nicdark_first_font nicdark_padding_10_20 nicdark_border_radius_3 nicdark_margin_10"
@@ -310,6 +629,21 @@
                 </div>
             </div>
             <!--end FEATURES-->
+
+            <!--start TRIAL BANNER-->
+            <div class="trial-banner">
+                <span class="trial-banner-eyebrow">Limited Spots Available</span>
+                <h2 class="trial-banner-heading">Start Your Musical Journey Today</h2>
+                <p class="trial-banner-desc">Experience what it's like to learn with one of the Bay Area's most experienced music teachers. Your first lesson is completely free.</p>
+                <div class="trial-banner-perks">
+                    <span class="trial-banner-perk">No experience needed</span>
+                    <span class="trial-banner-perk">All instruments welcome</span>
+                    <span class="trial-banner-perk">No credit card required</span>
+                </div>
+                <a href="trial.html" class="trial-banner-btn">Book My Free Trial Lesson</a>
+                <span class="trial-banner-note">Takes less than 2 minutes to book &nbsp;·&nbsp; Cancel anytime</span>
+            </div>
+            <!--end TRIAL BANNER-->
 
             <div class="nicdark_section nicdark_height_50"></div>
 
@@ -552,6 +886,86 @@
 
             <div class="nicdark_section nicdark_height_50"></div>
 
+            <!--start MUSIC ASSESSMENT-->
+            <div class="nicdark_section nicdark_bg_grey">
+                <div class="nicdark_container nicdark_clearfix">
+                    <noscript>
+                        <style>#music-assessment-widget { display: none; }</style>
+                        <p class="nicdark_text_align_center" style="padding: 30px 0;">
+                            JavaScript is required for the interactive lesson finder.<br>
+                            <a href="trial.html">Book a free trial lesson directly &rarr;</a>
+                        </p>
+                    </noscript>
+                    <div id="music-assessment-widget" class="ma-widget">
+
+                        <div class="ma-widget-header">
+                            <h2 class="ma-widget-title">Find Your Perfect Lesson</h2>
+                            <p class="ma-widget-subtitle">Answer 5 quick questions to get a personalised lesson recommendation.</p>
+                        </div>
+
+                        <div id="ma-progress-wrap" class="ma-progress-wrap">
+                            <div class="ma-progress" role="group" aria-label="Assessment progress">
+                                <div id="ma-dot-1" class="ma-progress-dot ma-progress-dot--active" aria-label="Question 1"></div>
+                                <div class="ma-progress-line"></div>
+                                <div id="ma-dot-2" class="ma-progress-dot" aria-label="Question 2"></div>
+                                <div class="ma-progress-line"></div>
+                                <div id="ma-dot-3" class="ma-progress-dot" aria-label="Question 3"></div>
+                                <div class="ma-progress-line"></div>
+                                <div id="ma-dot-4" class="ma-progress-dot" aria-label="Question 4"></div>
+                                <div class="ma-progress-line"></div>
+                                <div id="ma-dot-5" class="ma-progress-dot" aria-label="Question 5"></div>
+                            </div>
+                            <p id="ma-progress-label" class="ma-progress-label">Question 1 of 5</p>
+                        </div>
+
+                        <div id="ma-panel-1" class="ma-panel ma-panel--active">
+                            <h3 class="ma-question">What is your current musical experience?</h3>
+                            <div id="ma-options-1" class="ma-options" role="group" aria-label="Experience level options"></div>
+                        </div>
+
+                        <div id="ma-panel-2" class="ma-panel">
+                            <h3 class="ma-question">Which instrument interests you most?</h3>
+                            <div id="ma-options-2" class="ma-options" role="group" aria-label="Instrument options"></div>
+                        </div>
+
+                        <div id="ma-panel-3" class="ma-panel">
+                            <h3 class="ma-question">What is your main musical goal?</h3>
+                            <div id="ma-options-3" class="ma-options" role="group" aria-label="Goal options"></div>
+                        </div>
+
+                        <div id="ma-panel-4" class="ma-panel">
+                            <h3 class="ma-question">How much can you practice per week?</h3>
+                            <div id="ma-options-4" class="ma-options" role="group" aria-label="Practice time options"></div>
+                        </div>
+
+                        <div id="ma-panel-5" class="ma-panel">
+                            <h3 class="ma-question">What is your age group?</h3>
+                            <div id="ma-options-5" class="ma-options" role="group" aria-label="Age group options"></div>
+                        </div>
+
+                        <div id="ma-result-panel" class="ma-panel ma-result-panel">
+                            <div class="ma-result-icon" aria-hidden="true">🎵</div>
+                            <h3 class="ma-result-heading">Your Recommendation</h3>
+                            <div class="ma-result-badge" id="ma-result-lesson" aria-live="polite"></div>
+                            <p class="ma-result-desc" id="ma-result-desc"></p>
+                            <div class="ma-result-actions">
+                                <a id="ma-book-btn" href="trial.html" class="ma-book-btn">Book My Free Trial →</a>
+                                <button type="button" id="ma-btn-restart" class="ma-restart-btn">Start Over</button>
+                            </div>
+                        </div>
+
+                        <div id="ma-nav" class="ma-nav">
+                            <button type="button" id="ma-btn-back" class="ma-btn ma-btn--secondary" disabled>← Back</button>
+                            <button type="button" id="ma-btn-next" class="ma-btn ma-btn--primary" disabled>Next →</button>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <!--end MUSIC ASSESSMENT-->
+
+            <div class="nicdark_section nicdark_height_50"></div>
+
             <!--start NUMBERS-->
             <div class="nicdark_section nicdark_background_size_cover nicdark_background_position_center_bottom"
                 style="background-image:url(img/parallax/img39.jpg);">
@@ -773,6 +1187,40 @@
 
             <div class="nicdark_section nicdark_height_50"></div>
 
+            <!--start TESTIMONIALS-->
+            <div class="nicdark_section nicdark_bg_f1f1f1">
+
+                <div class="nicdark_section nicdark_height_60"></div>
+
+                <div class="nicdark_container nicdark_clearfix">
+
+                    <div class="grid grid_12 nicdark_text_align_center">
+                        <h6 class="nicdark_second_font nicdark_bg_orange nicdark_padding_5 nicdark_border_radius_3 nicdark_color_white nicdark_display_inline_block">STUDENT TESTIMONIALS</h6>
+                        <div class="nicdark_section nicdark_height_10"></div>
+                        <h2><strong>What Do They Say?</strong></h2>
+                        <div class="nicdark_section nicdark_height_30"></div>
+                    </div>
+
+                    <div class="grid grid_12">
+                        <div id="testimonials-carousel">
+                            <div class="tc-track" id="tc-track"></div>
+                            <div class="tc-controls">
+                                <button class="tc-arrow" id="tc-prev" aria-label="Previous testimonial">&#8249;</button>
+                                <div id="tc-dots" role="tablist" aria-label="Testimonial selector"></div>
+                                <button class="tc-arrow" id="tc-next" aria-label="Next testimonial">&#8250;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="nicdark_section nicdark_height_60"></div>
+
+            </div>
+            <!--end TESTIMONIALS-->
+
+            <div class="nicdark_section nicdark_height_50"></div>
+
 
             <div class="nicdark_section nicdark_background_size_cover nicdark_background_position_center_bottom"
                 style="background-image:url(img/parallax/img2.jpg);">
@@ -846,19 +1294,29 @@
                                 <div
                                     class="nicdark_width_60_percentage nicdark_width_100_percentage_responsive nicdark_float_left nicdark_padding_20 nicdark_box_sizing_border_box">
 
-                                    <!--form-->
+                                    <!--quick contact form-->
+                                    <div id="quick-contact-success" style="display:none; background:#f0f9f0; border:1px solid #a3d9a3; color:#2e7d32; border-radius:4px; padding:20px; text-align:center; margin-bottom:10px;">
+                                        <p>&#10003; <strong>Thank you, we'll be in touch shortly!</strong></p>
+                                    </div>
+                                    <div id="quick-contact-error" style="display:none; background:#fff3f3; border:1px solid #e3a3a3; color:#c0392b; border-radius:4px; padding:15px 20px; margin-bottom:10px;">
+                                        <p class="cf-error-msg">An error occurred. Please try again.</p>
+                                        <button type="button" class="cf-retry-btn nicdark_color_white nicdark_bg_yellow nicdark_first_font nicdark_padding_10_20 nicdark_border_radius_3" style="cursor:pointer; border:none; margin-top:8px;">Try Again</button>
+                                    </div>
+                                    <form id="quick-contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" novalidate>
                                     <div class="nicdark_section">
                                         <div
                                             class="nicdark_width_50_percentage nicdark_width_100_percentage_all_iphone nicdark_padding_10 nicdark_box_sizing_border_box nicdark_float_left">
                                             <input
                                                 class="nicdark_padding_left_0 nicdark_background_none nicdark_border_top_width_0 nicdark_border_bottom_width_2 nicdark_border_right_width_0 nicdark_border_left_width_0"
-                                                type="text" placeholder="Name">
+                                                type="text" name="name" placeholder="Name" required aria-label="Name">
+                                            <span class="cf-error" style="display:block; color:#c0392b; font-size:12px; margin-top:3px;"></span>
                                         </div>
                                         <div
                                             class="nicdark_width_50_percentage nicdark_width_100_percentage_all_iphone nicdark_padding_10 nicdark_box_sizing_border_box nicdark_float_left">
                                             <input
                                                 class="nicdark_padding_left_0 nicdark_background_none nicdark_border_top_width_0 nicdark_border_bottom_width_2 nicdark_border_right_width_0 nicdark_border_left_width_0"
-                                                type="text" placeholder="Surname">
+                                                type="text" name="surname" placeholder="Surname" required aria-label="Surname">
+                                            <span class="cf-error" style="display:block; color:#c0392b; font-size:12px; margin-top:3px;"></span>
                                         </div>
                                     </div>
                                     <div class="nicdark_section">
@@ -866,13 +1324,24 @@
                                             class="nicdark_width_50_percentage nicdark_width_100_percentage_all_iphone nicdark_padding_10 nicdark_box_sizing_border_box nicdark_float_left">
                                             <input
                                                 class="nicdark_padding_left_0 nicdark_background_none nicdark_border_top_width_0 nicdark_border_bottom_width_2 nicdark_border_right_width_0 nicdark_border_left_width_0"
-                                                type="text" placeholder="Email">
+                                                type="email" name="email" placeholder="Email" required aria-label="Email">
+                                            <span class="cf-error" style="display:block; color:#c0392b; font-size:12px; margin-top:3px;"></span>
                                         </div>
                                         <div
                                             class="nicdark_width_50_percentage nicdark_width_100_percentage_all_iphone nicdark_padding_10 nicdark_box_sizing_border_box nicdark_float_left">
-                                            <input
+                                            <select
                                                 class="nicdark_padding_left_0 nicdark_background_none nicdark_border_top_width_0 nicdark_border_bottom_width_2 nicdark_border_right_width_0 nicdark_border_left_width_0"
-                                                type="text" placeholder="Subject">
+                                                name="subject" required aria-label="Subject">
+                                                <option value="" disabled selected>Subject</option>
+                                                <option value="piano">Piano</option>
+                                                <option value="guitar">Guitar</option>
+                                                <option value="bass">Bass</option>
+                                                <option value="drums">Drums</option>
+                                                <option value="voice">Voice</option>
+                                                <option value="ukulele">Ukulele</option>
+                                                <option value="harmony">Harmony</option>
+                                            </select>
+                                            <span class="cf-error" style="display:block; color:#c0392b; font-size:12px; margin-top:3px;"></span>
                                         </div>
                                     </div>
                                     <div class="nicdark_section">
@@ -880,17 +1349,18 @@
                                             class="nicdark_width_100_percentage nicdark_padding_10 nicdark_box_sizing_border_box nicdark_float_left">
                                             <textarea rows="7"
                                                 class="nicdark_padding_left_0 nicdark_background_none nicdark_border_top_width_0 nicdark_border_bottom_width_2 nicdark_border_right_width_0 nicdark_border_left_width_0"
-                                                placeholder="Message"></textarea>
+                                                name="message" placeholder="Message" required aria-label="Message"></textarea>
+                                            <span class="cf-error" style="display:block; color:#c0392b; font-size:12px; margin-top:3px;"></span>
                                         </div>
                                     </div>
                                     <div class="nicdark_section">
                                         <div
                                             class="nicdark_width_100_percentage nicdark_padding_10 nicdark_box_sizing_border_box nicdark_float_left">
-                                            <a class="nicdark_display_inline_block nicdark_text_align_center nicdark_box_sizing_border_box nicdark_width_100_percentage nicdark_color_white nicdark_bg_yellow nicdark_first_font nicdark_padding_10_20 nicdark_border_radius_3 "
-                                                href="contact-1.php">SEND NOW</a>
+                                            <button type="submit" data-cf-submit class="nicdark_display_inline_block nicdark_text_align_center nicdark_box_sizing_border_box nicdark_width_100_percentage nicdark_color_white nicdark_bg_yellow nicdark_first_font nicdark_padding_10_20 nicdark_border_radius_3" style="cursor:pointer; border:none; font-size:inherit;">SEND NOW</button>
                                         </div>
                                     </div>
-                                    <!--form-->
+                                    </form>
+                                    <!--quick contact form-->
 
                                 </div>
 
@@ -954,6 +1424,8 @@
                                 <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
                                 <li><a href="classes.html">CLASSES</a></li>
                                 <li><a href="contact.html">CONTACT</a></li>
+                                <li><a href="trial.html">FREE TRIAL</a></li>
+                                <li><a href="practice.html">PRACTICE</a></li>
                             </ul>
                         </div>
 
@@ -972,6 +1444,10 @@
 
     <!--js-->
     <script src="js/nicdark_plugins.js" type="text/javascript"></script>
+    <script src="js/testimonials.js" type="text/javascript"></script>
+    <script src="js/toast.js" type="text/javascript"></script>
+    <script src="js/contact-forms.js" type="text/javascript"></script>
+    <script src="js/music-assessment.js" type="text/javascript"></script>
 
 </body>
 

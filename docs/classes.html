@@ -35,6 +35,55 @@
     <link rel="apple-touch-icon" sizes="114x114" href="img/favicon/apple-touch-icon-114x114.png">
     <!--END FAVICONS-->
 
+    <style>
+        #class-filters {
+            padding: 20px 0 10px;
+        }
+        .filter-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        .filter-row-label {
+            font-family: 'Open Sans', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #555;
+            margin-right: 4px;
+            white-space: nowrap;
+        }
+        .filter-chip {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid #68B78C;
+            background: #fff;
+            color: #68B78C;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s, color 0.2s;
+            line-height: 1.4;
+        }
+        .filter-chip:hover {
+            background: #e8f5ee;
+        }
+        .filter-chip.active {
+            background: #68B78C;
+            color: #fff;
+        }
+        #empty-state {
+            display: none;
+            padding: 40px 15px;
+            text-align: center;
+            color: #888;
+            font-family: 'Open Sans', sans-serif;
+            font-size: 15px;
+            width: 100%;
+        }
+    </style>
 
 </head>
 
@@ -46,7 +95,6 @@
 
         <!--START nicdark_site_fullwidth-->
         <div class="nicdark_site_fullwidth nicdark_site_fullwidth_boxed nicdark_clearfix">
-
 
 
 
@@ -65,6 +113,8 @@
                         <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
                         <li><a href="Classes.html">CLASSES</a></li>
                         <li><a href="Contact.html">CONTACT</a></li>
+                        <li><a href="trial.html">FREE TRIAL</a></li>
+                        <li><a href="practice.html">PRACTICE</a></li>
                     </ul>
                 </div>
 
@@ -96,6 +146,8 @@
                                     <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
                                     <li><a href="Classes.html">CLASSES</a></li>
                                     <li><a href="Contact.html">CONTACT</a></li>
+                                    <li><a href="trial.html">FREE TRIAL</a></li>
+                                    <li><a href="practice.html">PRACTICE</a></li>
                                 </ul>
                             </div>
                             <div class="nicdark_section nicdark_height_10"></div>
@@ -125,7 +177,6 @@
                             </div>
                         </div>
                         <!--RESPONSIVE-->
-
 
 
 
@@ -168,8 +219,6 @@
 
 
 
-
-
             <div class="nicdark_section nicdark_bg_grey nicdark_border_bottom_1_solid_grey">
 
                 <!--start nicdark_container-->
@@ -202,8 +251,33 @@
                 <!--start nicdark_container-->
                 <div class="nicdark_container nicdark_clearfix">
 
+                    <!-- START filter chips -->
+                    <div class="grid grid_12">
+                        <div id="class-filters">
+                            <div class="filter-row">
+                                <span class="filter-row-label">Enstrüman:</span>
+                                <button class="filter-chip active" data-filter="instrument" data-value="all">Tümü</button>
+                                <button class="filter-chip" data-filter="instrument" data-value="piyano">Piyano</button>
+                                <button class="filter-chip" data-filter="instrument" data-value="gitar">Gitar</button>
+                                <button class="filter-chip" data-filter="instrument" data-value="bas">Bas</button>
+                                <button class="filter-chip" data-filter="instrument" data-value="davul">Davul</button>
+                                <button class="filter-chip" data-filter="instrument" data-value="vokal">Vokal</button>
+                                <button class="filter-chip" data-filter="instrument" data-value="ukulele">Ukulele</button>
+                                <button class="filter-chip" data-filter="instrument" data-value="harmoni">Harmoni</button>
+                            </div>
+                            <div class="filter-row">
+                                <span class="filter-row-label">Seviye:</span>
+                                <button class="filter-chip active" data-filter="level" data-value="all">Tümü</button>
+                                <button class="filter-chip" data-filter="level" data-value="baslangic">Başlangıç</button>
+                                <button class="filter-chip" data-filter="level" data-value="orta">Orta</button>
+                                <button class="filter-chip" data-filter="level" data-value="ileri">İleri</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- END filter chips -->
+
                     <!--START preview-->
-                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left">
+                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left class-card" data-instrument="piyano" data-level="orta">
 
                         <div class="nicdark_section nicdark_padding_15 nicdark_box_sizing_border_box">
 
@@ -227,9 +301,9 @@
                                 <div class="nicdark_section nicdark_padding_20 nicdark_box_sizing_border_box">
 
                                     <h3><a class="nicdark_color_greydark nicdark_first_font"
-                                            href="single-course.html">Piano</a></h3>
+                                            href="singlecourse.html">Piano</a></h3>
                                     <div class="nicdark_section nicdark_height_20"></div>
-                                    <p><a class="" href="single-course.html">
+                                    <p><a class="" href="singlecourse.html">
                                             Whether you want to learn Bach or Alicia Keys, I am happy to help you become
                                             the pianist you want to be and to share their love of music.
                                         </a></p>
@@ -243,7 +317,7 @@
                                     <div
                                         class="nicdark_width_100_percentage nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_text_align_right">
                                         <a class="nicdark_display_inline_block nicdark_color_white nicdark_bg_green nicdark_first_font nicdark_padding_8 nicdark_border_radius_3 nicdark_font_size_13"
-                                            href="single-course.html">MORE INFO
+                                            href="singlecourse.html">MORE INFO
                                         </a>
                                     </div>
 
@@ -263,7 +337,7 @@
 
 
                     <!--START preview-->
-                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left">
+                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left class-card" data-instrument="gitar" data-level="baslangic">
 
                         <div class="nicdark_section nicdark_padding_15 nicdark_box_sizing_border_box">
 
@@ -286,9 +360,9 @@
                                 <div class="nicdark_section nicdark_padding_20 nicdark_box_sizing_border_box">
 
                                     <h3><a class="nicdark_color_greydark nicdark_first_font"
-                                            href="single-course.html">Guitar</a></h3>
+                                            href="singlecourse.html">Guitar</a></h3>
                                     <div class="nicdark_section nicdark_height_20"></div>
-                                    <p><a class="" href="single-course.html">
+                                    <p><a class="" href="singlecourse.html">
                                             Our guitar teachers teach rock, blues, metal, country and classical guitar
                                             lessons on electric and acoustic guitars.</a></p>
                                 </div>
@@ -299,7 +373,7 @@
                                     <div
                                         class="nicdark_width_100_percentage nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_text_align_right">
                                         <a class="nicdark_display_inline_block nicdark_color_white nicdark_bg_green nicdark_first_font nicdark_padding_8 nicdark_border_radius_3 nicdark_font_size_13"
-                                            href="single-course.html">MORE INFO
+                                            href="singlecourse.html">MORE INFO
                                         </a>
                                     </div>
 
@@ -317,7 +391,7 @@
 
 
                     <!--START preview-->
-                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left">
+                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left class-card" data-instrument="davul" data-level="baslangic">
 
                         <div class="nicdark_section nicdark_padding_15 nicdark_box_sizing_border_box">
 
@@ -340,9 +414,9 @@
                                 <div class="nicdark_section nicdark_padding_20 nicdark_box_sizing_border_box">
 
                                     <h3><a class="nicdark_color_greydark nicdark_first_font"
-                                            href="single-course.html">Drum</a></h3>
+                                            href="singlecourse.html">Drum</a></h3>
                                     <div class="nicdark_section nicdark_height_20"></div>
-                                    <p><a class="" href="single-course.html">Is your favorite instrument Drum? I teach
+                                    <p><a class="" href="singlecourse.html">Is your favorite instrument Drum? I teach
                                             rock, metal, jazz, funk, blues and many other styles. </a><br /><br /></p>
 
                                 </div>
@@ -353,7 +427,7 @@
                                     <div
                                         class="nicdark_width_100_percentage nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_text_align_right">
                                         <a class="nicdark_display_inline_block nicdark_color_white nicdark_bg_green nicdark_first_font nicdark_padding_8 nicdark_border_radius_3 nicdark_font_size_13"
-                                            href="single-course.html">MORE INFO</a>
+                                            href="singlecourse.html">MORE INFO</a>
                                     </div>
 
                                 </div>
@@ -372,7 +446,7 @@
 
 
                     <!--START preview-->
-                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left">
+                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left class-card" data-instrument="bas" data-level="orta">
 
                         <div class="nicdark_section nicdark_padding_15 nicdark_box_sizing_border_box">
 
@@ -395,10 +469,10 @@
                                 <div class="nicdark_section nicdark_padding_20 nicdark_box_sizing_border_box">
 
                                     <h3><a class="nicdark_color_greydark nicdark_first_font"
-                                            href="single-course.html">Bass</a></h3>
+                                            href="singlecourse.html">Bass</a></h3>
                                     <div class="nicdark_section nicdark_height_20"></div>
-                                    <p><a class="" href="single-course.html">
-                                            Learn to play bass guitar with music lessons. Take private & group bass
+                                    <p><a class="" href="singlecourse.html">
+                                            Learn to play bass guitar with music lessons. Take private &amp; group bass
                                             guitar lessons designed for all ages and skill levels. </a></p>
 
                                 </div>
@@ -409,7 +483,7 @@
                                     <div
                                         class="nicdark_width_100_percentage nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_text_align_right">
                                         <a class="nicdark_display_inline_block nicdark_color_white nicdark_bg_green nicdark_first_font nicdark_padding_8 nicdark_border_radius_3 nicdark_font_size_13"
-                                            href="single-course.html">MORE INFO</a>
+                                            href="singlecourse.html">MORE INFO</a>
                                     </div>
 
                                 </div>
@@ -428,7 +502,7 @@
 
 
                     <!--START preview-->
-                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left">
+                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left class-card" data-instrument="vokal" data-level="ileri">
 
                         <div class="nicdark_section nicdark_padding_15 nicdark_box_sizing_border_box">
 
@@ -452,9 +526,9 @@
                                 <div class="nicdark_section nicdark_padding_20 nicdark_box_sizing_border_box">
 
                                     <h3><a class="nicdark_color_greydark nicdark_first_font"
-                                            href="single-course.html">Voice</a></h3>
+                                            href="singlecourse.html">Voice</a></h3>
                                     <div class="nicdark_section nicdark_height_20"></div>
-                                    <p><a class="" href="single-course.html">
+                                    <p><a class="" href="singlecourse.html">
                                             Whether you want to prepare for a musical theatre audition, a classical aria
                                             or learn how to sing your favorite pop tunes, I am here for you. </a></p>
 
@@ -466,7 +540,7 @@
                                     <div
                                         class="nicdark_width_100_percentage nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_text_align_right">
                                         <a class="nicdark_display_inline_block nicdark_color_white nicdark_bg_green nicdark_first_font nicdark_padding_8 nicdark_border_radius_3 nicdark_font_size_13"
-                                            href="single-course.html">MORE INFO</a>
+                                            href="singlecourse.html">MORE INFO</a>
                                     </div>
 
                                 </div>
@@ -485,7 +559,7 @@
 
 
                     <!--START preview-->
-                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left">
+                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left class-card" data-instrument="ukulele" data-level="baslangic">
 
                         <div class="nicdark_section nicdark_padding_15 nicdark_box_sizing_border_box">
 
@@ -508,9 +582,9 @@
                                 <div class="nicdark_section nicdark_padding_20 nicdark_box_sizing_border_box">
 
                                     <h3><a class="nicdark_color_greydark nicdark_first_font"
-                                            href="single-course.html">Ukulele</a></h3>
+                                            href="singlecourse.html">Ukulele</a></h3>
                                     <div class="nicdark_section nicdark_height_20"></div>
-                                    <p><a class="" href="single-course.html">Beginning to advanced ukulele lessons on
+                                    <p><a class="" href="singlecourse.html">Beginning to advanced ukulele lessons on
                                             picking, strumming, technique, theory, and more.</a></p>
 
                                 </div>
@@ -521,7 +595,7 @@
                                     <div
                                         class="nicdark_width_100_percentage nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_text_align_right">
                                         <a class="nicdark_display_inline_block nicdark_color_white nicdark_bg_green nicdark_first_font nicdark_padding_8 nicdark_border_radius_3 nicdark_font_size_13"
-                                            href="single-course.html">MORE INFO</a>
+                                            href="singlecourse.html">MORE INFO</a>
                                     </div>
 
                                 </div>
@@ -537,8 +611,65 @@
                     <!--END preview-->
 
 
-                </div>
+                    <!--START preview-->
+                    <div class="nicdark_width_33_percentage nicdark_width_100_percentage_responsive nicdark_float_left class-card" data-instrument="harmoni" data-level="ileri">
 
+                        <div class="nicdark_section nicdark_padding_15 nicdark_box_sizing_border_box">
+
+                            <!--start preview-->
+                            <div class="nicdark_section nicdark_border_1_solid_grey">
+
+                                <!--image-->
+                                <div class="nicdark_section nicdark_position_relative">
+
+                                    <img alt="" class="nicdark_section" src="img/courses/harmony.png">
+
+                                    <div
+                                        class="nicdark_bg_greydark_alpha_gradient_2 nicdark_position_absolute nicdark_left_0 nicdark_height_100_percentage nicdark_width_100_percentage nicdark_padding_20 nicdark_box_sizing_border_box">
+                                    </div>
+
+                                </div>
+                                <!--image-->
+
+
+                                <div class="nicdark_section nicdark_padding_20 nicdark_box_sizing_border_box">
+
+                                    <h3><a class="nicdark_color_greydark nicdark_first_font"
+                                            href="singlecourse.html">Harmony</a></h3>
+                                    <div class="nicdark_section nicdark_height_20"></div>
+                                    <p><a class="" href="singlecourse.html">
+                                            Explore the fundamentals of harmony, chord progressions, and music theory
+                                            to enrich your playing and composition skills.</a></p>
+
+                                </div>
+
+                                <div
+                                    class="nicdark_section nicdark_padding_20 nicdark_box_sizing_border_box nicdark_bg_grey nicdark_border_top_1_solid_grey">
+
+                                    <div
+                                        class="nicdark_width_100_percentage nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_text_align_right">
+                                        <a class="nicdark_display_inline_block nicdark_color_white nicdark_bg_green nicdark_first_font nicdark_padding_8 nicdark_border_radius_3 nicdark_font_size_13"
+                                            href="singlecourse.html">MORE INFO</a>
+                                    </div>
+
+                                </div>
+
+
+
+                            </div>
+                            <!--start preview-->
+
+                        </div>
+
+                    </div>
+                    <!--END preview-->
+
+                    <!-- empty state -->
+                    <div id="empty-state" class="grid grid_12">
+                        Bu kriterlere uyan sınıf bulunamadı.
+                    </div>
+
+                </div>
 
 
 
@@ -602,6 +733,10 @@
                         <li>
                             <a href="contact.html">CONTACT</a>
                         </li>
+                        <li>
+                            <a href="trial.html">FREE TRIAL</a>
+                            <a href="practice.html">PRACTICE</a>
+                        </li>
                     </ul>
                 </div>
 
@@ -616,6 +751,49 @@
     </div>
     <!--js-->
     <script src="js/nicdark_plugins.js" type="text/javascript"></script>
+
+    <script>
+        (function () {
+            var activeInstrument = 'all';
+            var activeLevel = 'all';
+
+            function applyFilters() {
+                var cards = document.querySelectorAll('.class-card');
+                var visibleCount = 0;
+                cards.forEach(function (card) {
+                    var matchInstrument = activeInstrument === 'all' || card.dataset.instrument === activeInstrument;
+                    var matchLevel = activeLevel === 'all' || card.dataset.level === activeLevel;
+                    if (matchInstrument && matchLevel) {
+                        card.style.display = '';
+                        visibleCount++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+                document.getElementById('empty-state').style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            document.querySelectorAll('.filter-chip').forEach(function (chip) {
+                chip.addEventListener('click', function () {
+                    var filterType = this.dataset.filter;
+                    var value = this.dataset.value;
+
+                    document.querySelectorAll('.filter-chip[data-filter="' + filterType + '"]').forEach(function (c) {
+                        c.classList.remove('active');
+                    });
+                    this.classList.add('active');
+
+                    if (filterType === 'instrument') {
+                        activeInstrument = value;
+                    } else {
+                        activeLevel = value;
+                    }
+
+                    applyFilters();
+                });
+            });
+        })();
+    </script>
 
 </body>
 

@@ -108,7 +108,7 @@ h1, h2, h3, h4, h5, h6, .nicdark_datepicker .ui-datepicker-header .ui-datepicker
   color: #727475;
 }
 
-p, input, label, textarea, .nicdark_datepicker {
+p, input, select, label, textarea, .nicdark_datepicker {
   color: #a3a3a3;
 }
 
@@ -152,7 +152,7 @@ p {
   line-height: 30px;
 }
 
-input, label, textarea {
+input, select, label, textarea {
   font-size: 15px;
 }
 
@@ -168,7 +168,7 @@ h6,
   font-family: "Open Sans", sans-serif;
 }
 
-p, a, input, label, .nicdark_second_font, .nicdark_datepicker, textarea {
+p, a, input, select, label, .nicdark_second_font, .nicdark_datepicker, textarea {
   font-family: "Amaranth", sans-serif;
 }
 
@@ -177,7 +177,7 @@ p, a, input, label, .nicdark_second_font, .nicdark_datepicker, textarea {
 }
 
 /* 3 FORMS ------------------------------------------------------- */
-input, textarea {
+input, select, textarea {
   background-color: #f9f9f9;
   outline: 0;
   border: 1px solid #f1f1f1;
@@ -185,6 +185,16 @@ input, textarea {
   float: left;
   width: 100%;
   box-sizing: border-box;
+}
+
+select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23a3a3a3'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
 }
 
 /* 4 TABLE ------------------------------------------------------- */
@@ -2724,6 +2734,90 @@ table {
 
   .nicdark_margin_top_20_all_iphone {
     margin-top: 20px;
+  }
+}
+
+/* Field-level real-time validation */
+input.cf-field--error,
+textarea.cf-field--error,
+select.cf-field--error {
+  border-color: #c0392b !important;
+  background-color: #fff8f8 !important;
+}
+
+/* 12 TOAST NOTIFICATIONS -------------------------------------------------- */
+
+#toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.toast-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.4;
+  max-width: 340px;
+  min-width: 240px;
+  pointer-events: all;
+  transform: translateX(110%);
+  transition: transform 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.toast-item--visible {
+  transform: translateX(0);
+}
+
+.toast--success {
+  background-color: #4caf50;
+}
+
+.toast--error {
+  background-color: #f44336;
+}
+
+.toast-text {
+  flex: 1;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.toast-close:hover {
+  opacity: 1;
+}
+
+@media only screen and (max-width: 479px) {
+  #toast-container {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+  }
+
+  .toast-item {
+    max-width: 100%;
+    min-width: 0;
   }
 }
 

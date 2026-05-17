@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+
+<head>
+
+    <meta charset="utf-8">
+
+    <title>Practice — Mike Askew School of Music</title>
+    <meta name="description" content="Kulak eğitimi aralık tahmini pratiği">
+    <meta name="author" content="OC">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--START CSS-->
+    <link rel="stylesheet" href="css/nicdark_style.css">
+
+    <!--google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Amaranth&display=swap" rel="stylesheet">
+    <!--[if lt IE 9]>
+    <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!--FAVICONS-->
+    <link rel="shortcut icon" href="img/favicon/favicon.ico">
+    <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="img/favicon/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="img/favicon/apple-touch-icon-114x114.png">
+    <!--END FAVICONS-->
+
+    <style>
+    /* ── Ear Training Widget ── */
+    #ear-training-widget { max-width: 640px; margin: 40px auto; padding: 20px; }
+    .et-difficulty-bar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+    .et-diff-btn {
+        padding: 8px 20px;
+        border: 2px solid #e8a317;
+        border-radius: 3px;
+        background: none;
+        cursor: pointer;
+        font-size: 14px;
+        font-family: 'Open Sans', sans-serif;
+        transition: background .2s, color .2s;
+    }
+    .et-diff-btn--active { background: #e8a317; color: #fff; }
+    .et-diff-btn:hover:not(.et-diff-btn--active):not(:disabled) { background: #fdf3e0; }
+    .et-diff-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .et-score-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    .et-score-label {
+        font-family: 'Open Sans', sans-serif;
+        font-size: 15px;
+        color: #444;
+    }
+    .et-controls { display: flex; gap: 12px; margin-bottom: 32px; flex-wrap: wrap; }
+    .et-action-btn {
+        padding: 12px 28px;
+        border-radius: 3px;
+        border: 2px solid #ccc;
+        background: none;
+        cursor: pointer;
+        font-size: 16px;
+        font-family: 'Open Sans', sans-serif;
+        min-height: 44px;
+        min-width: 44px;
+        transition: opacity .2s;
+    }
+    .et-action-btn--primary { background: #e8a317; border-color: #e8a317; color: #fff; }
+    .et-action-btn--primary:hover { background: #d4941a; border-color: #d4941a; }
+    .et-action-btn--secondary { background: none; border-color: #ccc; }
+    .et-action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .et-choices { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+    .et-chip {
+        padding: 10px 18px;
+        border: 2px solid #ccc;
+        border-radius: 24px;
+        background: none;
+        cursor: pointer;
+        font-size: 15px;
+        font-family: 'Open Sans', sans-serif;
+        min-height: 44px;
+        transition: border-color .15s, background .15s;
+    }
+    .et-chip:hover:not(:disabled) { border-color: #e8a317; }
+    .et-chip:disabled { cursor: not-allowed; }
+    .et-chip--correct { border-color: #4caf50; background: #e8f5e9; color: #2e7d32; }
+    .et-chip--wrong   { border-color: #f44336; background: #ffebee; color: #c62828; }
+    .et-chip--flash   { animation: etFlash .6s ease; }
+    @keyframes etFlash {
+        0%, 100% { border-color: #4caf50; background: #e8f5e9; }
+        50%       { border-color: #81c784; background: #c8e6c9; }
+    }
+    .et-feedback {
+        font-size: 18px;
+        font-weight: bold;
+        min-height: 28px;
+        text-align: center;
+        font-family: 'Open Sans', sans-serif;
+    }
+    .et-feedback--correct { color: #4caf50; }
+    .et-feedback--wrong   { color: #f44336; }
+    @media (max-width: 600px) {
+        #ear-training-widget { padding: 15px; }
+        .et-action-btn { padding: 12px 18px; font-size: 15px; }
+        .et-chip { padding: 10px 14px; font-size: 14px; }
+    }
+    </style>
+
+</head>
+
+<body id="start_nicdark_framework">
+    <!--START nicdark_site-->
+    <div class="nicdark_site">
+
+        <!--START nicdark_site_fullwidth-->
+        <div class="nicdark_site_fullwidth nicdark_site_fullwidth_boxed nicdark_clearfix">
+
+            <!--START menu responsive-->
+            <div
+                class="nicdark_navigation_5_sidebar_content nicdark_padding_40 nicdark_box_sizing_border_box nicdark_overflow_hidden nicdark_overflow_y_auto nicdark_transition_all_08_ease nicdark_bg_green nicdark_height_100_percentage nicdark_position_fixed nicdark_width_300 nicdark_right_300_negative nicdark_z_index_9">
+
+                <img alt="" width="25"
+                    class="nicdark_close_navigation_5_sidebar_content nicdark_cursor_pointer nicdark_right_20 nicdark_top_20 nicdark_position_absolute"
+                    src="img/icons/icon-close-white.svg">
+
+                <div class="nicdark_navigation_5_sidebar">
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
+                        <li><a href="classes.html">CLASSES</a></li>
+                        <li><a href="contact.html">CONTACT</a></li>
+                        <li><a href="practice.html" aria-current="page">PRACTICE</a></li>
+                    </ul>
+                </div>
+
+            </div>
+            <!--END menu responsive-->
+
+
+
+            <div class="nicdark_section nicdark_position_relative ">
+
+                <div class="nicdark_section nicdark_position_absolute">
+
+                    <!--start HEADER-->
+                    <div class="nicdark_container nicdark_clearfix nicdark_position_relative">
+
+                        <div class="grid grid_12 nicdark_display_none_all_responsive">
+
+                            <div class="nicdark_section nicdark_height_10"></div>
+
+                            <!--LOGO-->
+                            <a href="index.html"><img alt=""
+                                    class="nicdark_position_absolute nicdark_left_15 nicdark_top_20" width="170"
+                                    src="img/logos/mikeLogo2.png"></a>
+
+                            <div
+                                class="nicdark_navigation_5 nicdark_text_align_right nicdark_float_right nicdark_display_none_all_responsive">
+                                <ul>
+                                    <li><a href="index.html">HOME</a></li>
+                                    <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
+                                    <li><a href="classes.html">CLASSES</a></li>
+                                    <li><a href="contact.html">CONTACT</a></li>
+                                    <li><a href="practice.html" aria-current="page">PRACTICE</a></li>
+                                </ul>
+                            </div>
+                            <div class="nicdark_section nicdark_height_10"></div>
+
+                        </div>
+
+                        <!--RESPONSIVE-->
+                        <div
+                            class="nicdark_width_50_percentage nicdark_text_align_center_all_iphone nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_display_none nicdark_display_block_responsive">
+                            <div class="nicdark_section nicdark_height_20"></div>
+                            <a href="index.html"><img alt=""
+                                    class="nicdark_position_absolute nicdark_left_15 nicdark_top_20" width="270"
+                                    src="img/logos/mikeLogo.png"></a>
+                        </div>
+                        <div
+                            class="nicdark_width_50_percentage nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_display_none nicdark_display_block_responsive">
+                            <div class="nicdark_section nicdark_height_20"></div>
+                            <div
+                                class="nicdark_float_right nicdark_width_100_percentage nicdark_text_align_right nicdark_text_align_center_all_iphone">
+                                <a class="nicdark_open_navigation_5_sidebar_content" href="#">
+                                    <img alt="" class="nicdark_margin_right_20" width="25"
+                                        src="img/icons/icon-menu-white.svg">
+                                </a>
+                            </div>
+                        </div>
+                        <!--RESPONSIVE-->
+
+                    </div>
+                    <!--end HEADER-->
+
+                </div>
+
+            </div>
+
+            <!-- Hero / Banner -->
+            <div class="nicdark_section nicdark_bg_green">
+                <div class="nicdark_container nicdark_clearfix">
+                    <div class="nicdark_section nicdark_height_100"></div>
+                    <div class="grid grid_12">
+                        <strong class="nicdark_color_white nicdark_font_size_60 nicdark_font_size_40_responsive nicdark_first_font">Kulak Eğitimi Pratiği</strong>
+                        <div class="nicdark_section nicdark_height_10"></div>
+                        <p class="nicdark_color_white nicdark_font_size_18">Aralık tanıma becerini geliştir — tarayıcında, hiç eklenti gerekmeden.</p>
+                    </div>
+                    <div class="nicdark_section nicdark_height_60"></div>
+                </div>
+            </div>
+
+            <!-- Widget Section -->
+            <div class="nicdark_section nicdark_padding_40 nicdark_box_sizing_border_box">
+
+                <section id="ear-training-widget" aria-label="Kulak eğitimi aralık tahmini widget'ı">
+
+                    <!-- Difficulty selector -->
+                    <div class="et-difficulty-bar" role="group" aria-label="Zorluk seviyesi">
+                        <button class="et-diff-btn et-diff-btn--active" data-level="easy"   aria-pressed="true">Kolay</button>
+                        <button class="et-diff-btn"                     data-level="medium" aria-pressed="false">Orta</button>
+                        <button class="et-diff-btn"                     data-level="hard"   aria-pressed="false">Zor</button>
+                    </div>
+
+                    <!-- Score display -->
+                    <div class="et-score-bar">
+                        <span class="et-score-label">
+                            Doğru: <strong id="et-correct">0</strong> /
+                            Toplam: <strong id="et-total">0</strong>
+                            (<strong id="et-percent">0</strong>%)
+                        </span>
+                        <button id="et-reset-btn" class="et-action-btn et-action-btn--secondary">Skoru Sıfırla</button>
+                    </div>
+
+                    <!-- Play controls -->
+                    <div class="et-controls">
+                        <button id="et-play-btn"   class="et-action-btn et-action-btn--primary">Çal</button>
+                        <button id="et-replay-btn" class="et-action-btn" disabled>Tekrar Çal</button>
+                        <button id="et-next-btn"   class="et-action-btn" disabled>Sonraki</button>
+                    </div>
+
+                    <!-- Answer chips -->
+                    <div id="et-choices" class="et-choices" role="group" aria-label="Aralık seçenekleri">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Feedback -->
+                    <p id="et-feedback" class="et-feedback" aria-live="polite" aria-atomic="true"></p>
+
+                </section>
+
+            </div>
+
+            <!-- Footer -->
+            <div class="nicdark_section nicdark_bg_greydark">
+                <!--start nicdark_container-->
+                <div class="nicdark_container nicdark_clearfix">
+                    <div class="grid grid_12 nicdark_text_align_center">
+                        <div class="nicdark_section">
+                            <a href="index.html"><img alt="" width="200" class="" src="img/logos/mikeLogo.png"></a>
+                        </div>
+                    </div>
+                </div>
+                <!--end container-->
+            </div>
+
+            <div class="nicdark_section nicdark_bg_greydark">
+                <!--start nicdark_container-->
+                <div class="nicdark_container nicdark_clearfix nicdark_border_top_1_solid_greydark">
+                    <div class="grid grid_6 nicdark_text_align_center_responsive">
+                        <p class="nicdark_color_grey nicdark_font_size_14">© Copyright 2019 MikeAskew.com - Mike Askew School of Music</p>
+                    </div>
+                    <div
+                        class="grid grid_6 nicdark_text_align_right nicdark_text_align_center_responsive nicdark_border_top_1_solid_greydark_responsive nicdark_display_none_all_iphone">
+                        <div class="nicdark_navigation_copyright">
+                            <ul>
+                                <li><a href="index.html">HOME</a></li>
+                                <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
+                                <li><a href="classes.html">CLASSES</a></li>
+                                <li><a href="contact.html">CONTACT</a></li>
+                                <li><a href="practice.html" aria-current="page">PRACTICE</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!--end container-->
+            </div>
+
+        </div>
+    </div>
+
+    <!--js-->
+    <script src="js/nicdark_plugins.js" type="text/javascript"></script>
+    <script src="js/ear-training.js" type="text/javascript"></script>
+
+</body>
+
+</html>
