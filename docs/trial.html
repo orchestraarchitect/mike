@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<!--[if lt IE 7 ]><html class="ie ie6" lang="en"> <![endif]-->
+<!--[if IE 7 ]><html class="ie ie7" lang="en"> <![endif]-->
+<!--[if IE 8 ]><html class="ie ie8" lang="en"> <![endif]-->
+
+<head>
+
+    <meta charset="utf-8">
+
+    <title>Ücretsiz Deneme Dersi | Mike Askew School of Music</title>
+    <meta name="description" content="Book a free trial lesson at Mike Askew School of Music">
+    <meta name="author" content="OC">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!--START CSS-->
+    <link rel="stylesheet" href="css/nicdark_style.css">
+
+    <!--google fonts-->
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Amaranth&display=swap" rel="stylesheet">
+    <!--[if lt IE 9]>
+    <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+    <![endif]-->
+
+    <!--FAVICONS-->
+    <link rel="shortcut icon" href="img/favicon/favicon.ico">
+    <link rel="apple-touch-icon" href="img/favicon/apple-touch-icon.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="img/favicon/apple-touch-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="img/favicon/apple-touch-icon-114x114.png">
+    <!--END FAVICONS-->
+
+    <style>
+    /* ── Trial Wizard ── */
+    .trial-wizard {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 20px 16px 40px;
+        box-sizing: border-box;
+    }
+
+    /* Step indicator */
+    .trial-steps {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 36px;
+        flex-wrap: nowrap;
+    }
+    .trial-step-indicator {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        cursor: default;
+        min-width: 72px;
+    }
+    .trial-step-circle {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 2px solid #ccc;
+        background: #fff;
+        color: #ccc;
+        font-weight: 700;
+        font-size: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: background .2s, border-color .2s, color .2s;
+    }
+    .trial-step-label {
+        font-size: 11px;
+        color: #999;
+        margin-top: 4px;
+        text-align: center;
+        line-height: 1.2;
+    }
+    .trial-step-indicator--active .trial-step-circle {
+        background: #4caf50;
+        border-color: #4caf50;
+        color: #fff;
+    }
+    .trial-step-indicator--active .trial-step-label { color: #4caf50; font-weight: 600; }
+    .trial-step-indicator--done .trial-step-circle {
+        background: #a5d6a7;
+        border-color: #a5d6a7;
+        color: #fff;
+    }
+    .trial-step-indicator--done .trial-step-label { color: #a5d6a7; }
+    .trial-step-connector {
+        flex: 1;
+        height: 2px;
+        background: #e0e0e0;
+        margin: 0 4px;
+        margin-bottom: 20px;
+    }
+
+    /* Panels */
+    .trial-panel { display: none; }
+    .trial-panel--active { display: block; }
+
+    /* Instrument grid */
+    .trial-instrument-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 12px;
+        margin-bottom: 28px;
+    }
+    .trial-instrument-card {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 18px 8px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        background: #fafafa;
+        cursor: pointer;
+        transition: border-color .2s, background .2s;
+        font-family: inherit;
+        font-size: 14px;
+    }
+    .trial-instrument-card:hover {
+        border-color: #4caf50;
+        background: #f1f8f1;
+    }
+    .trial-instrument-card--selected {
+        border-color: #4caf50;
+        background: #e8f5e9;
+        font-weight: 600;
+    }
+    .trial-card-icon { font-size: 28px; margin-bottom: 6px; }
+    .trial-card-name { font-size: 13px; color: #333; }
+
+    /* Age slider */
+    .trial-age-row {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+    .trial-age-row label { font-size: 14px; color: #555; white-space: nowrap; }
+    .trial-age-row input[type=range] { flex: 1; min-width: 120px; accent-color: #4caf50; }
+    #trial-age-output {
+        font-weight: 700;
+        font-size: 18px;
+        color: #4caf50;
+        min-width: 28px;
+        text-align: center;
+    }
+
+    /* Date grid */
+    .trial-date-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 8px;
+        margin-bottom: 24px;
+    }
+    .trial-date-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 10px 4px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        background: #fafafa;
+        cursor: pointer;
+        transition: border-color .2s, background .2s;
+        font-family: inherit;
+    }
+    .trial-date-btn:hover { border-color: #4caf50; background: #f1f8f1; }
+    .trial-date-btn--selected { border-color: #4caf50; background: #e8f5e9; font-weight: 600; }
+    .trial-date-day { font-size: 11px; color: #888; text-transform: uppercase; }
+    .trial-date-num { font-size: 16px; font-weight: 700; color: #333; margin-top: 2px; }
+
+    /* Slot grid */
+    .trial-slot-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 24px;
+    }
+    .trial-slot-btn {
+        padding: 10px 18px;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        background: #fafafa;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 14px;
+        transition: border-color .2s, background .2s;
+    }
+    .trial-slot-btn:hover:not(:disabled) { border-color: #4caf50; background: #f1f8f1; }
+    .trial-slot-btn--selected { border-color: #4caf50; background: #e8f5e9; font-weight: 600; }
+    .trial-slot--busy {
+        border-color: #eee;
+        background: #f5f5f5;
+        color: #bbb;
+        text-decoration: line-through;
+        cursor: not-allowed;
+    }
+    .trial-slot-hint { font-size: 13px; color: #999; font-style: italic; }
+
+    /* Step 3 fields */
+    .trial-field-group {
+        margin-bottom: 20px;
+    }
+    .trial-field-group label {
+        display: block;
+        font-size: 13px;
+        color: #555;
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+    .trial-field-group input,
+    .trial-field-group textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        font-size: 14px;
+        font-family: inherit;
+        transition: border-color .2s;
+        background: #fafafa;
+    }
+    .trial-field-group input:focus,
+    .trial-field-group textarea:focus {
+        outline: none;
+        border-color: #4caf50;
+        background: #fff;
+    }
+    .trial-error {
+        display: none;
+        font-size: 12px;
+        color: #e53935;
+        margin-top: 4px;
+    }
+    .trial-field-group input[aria-invalid="true"],
+    .trial-field-group textarea[aria-invalid="true"] {
+        border-color: #e53935;
+        background: #fff8f8;
+    }
+
+    /* Summary table */
+    .trial-summary-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 24px;
+        font-size: 14px;
+    }
+    .trial-summary-table tr:not(:last-child) td { border-bottom: 1px solid #f0f0f0; }
+    .trial-summary-table td { padding: 10px 8px; }
+    .trial-summary-table td:first-child { color: #888; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; width: 130px; }
+    .trial-summary-table td:last-child { font-weight: 600; color: #333; }
+
+    /* Nav buttons */
+    .trial-nav {
+        display: flex;
+        gap: 12px;
+        margin-top: 32px;
+        justify-content: space-between;
+        align-items: center;
+    }
+    #trial-btn-back {
+        padding: 12px 28px;
+        border: 2px solid #ccc;
+        border-radius: 4px;
+        background: #fff;
+        color: #666;
+        font-size: 14px;
+        font-family: inherit;
+        cursor: pointer;
+        transition: border-color .2s, color .2s;
+    }
+    #trial-btn-back:hover:not(:disabled) { border-color: #999; color: #333; }
+    #trial-btn-back:disabled { opacity: .4; cursor: not-allowed; }
+    #trial-btn-next {
+        padding: 12px 28px;
+        border: none;
+        border-radius: 4px;
+        background: #4caf50;
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background .2s, opacity .2s;
+    }
+    #trial-btn-next:hover:not(:disabled) { background: #43a047; }
+    #trial-btn-next:disabled { opacity: .4; cursor: not-allowed; }
+
+    /* Submit error */
+    #trial-submit-error {
+        display: none;
+        color: #e53935;
+        font-size: 13px;
+        margin-top: 10px;
+    }
+
+    /* Success screen */
+    .trial-success {
+        display: none;
+        text-align: center;
+        padding: 60px 20px;
+    }
+    .trial-success-icon { font-size: 64px; margin-bottom: 16px; }
+    .trial-success h2 { color: #4caf50; margin-bottom: 12px; }
+    .trial-success p { color: #555; font-size: 16px; }
+
+    /* Section titles */
+    .trial-section-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: #333;
+        margin-bottom: 14px;
+        padding-bottom: 6px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 600px) {
+        .trial-date-grid { grid-template-columns: repeat(7, 1fr); gap: 4px; }
+        .trial-date-btn { padding: 7px 2px; }
+        .trial-date-num { font-size: 13px; }
+        .trial-date-day { font-size: 9px; }
+        .trial-steps { gap: 0; }
+        .trial-step-label { font-size: 9px; }
+        .trial-step-circle { width: 28px; height: 28px; font-size: 12px; }
+        .trial-instrument-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+    }
+    @media (max-width: 400px) {
+        .trial-date-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+    </style>
+
+</head>
+
+<body id="start_nicdark_framework">
+    <!--START nicdark_site-->
+    <div class="nicdark_site">
+
+        <!--START nicdark_site_fullwidth-->
+        <div class="nicdark_site_fullwidth nicdark_site_fullwidth_boxed nicdark_clearfix">
+
+            <!--START menu responsive-->
+            <div
+                class="nicdark_navigation_5_sidebar_content nicdark_padding_40 nicdark_box_sizing_border_box nicdark_overflow_hidden nicdark_overflow_y_auto nicdark_transition_all_08_ease nicdark_bg_green nicdark_height_100_percentage nicdark_position_fixed nicdark_width_300 nicdark_right_300_negative nicdark_z_index_9">
+
+                <img alt="" width="25"
+                    class="nicdark_close_navigation_5_sidebar_content nicdark_cursor_pointer nicdark_right_20 nicdark_top_20 nicdark_position_absolute"
+                    src="img/icons/icon-close-white.svg">
+
+                <div class="nicdark_navigation_5_sidebar">
+                    <ul>
+                        <li><a href="index.html">HOME</a></li>
+                        <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
+                        <li><a href="classes.html">CLASSES</a></li>
+                        <li><a href="contact.html">CONTACT</a></li>
+                        <li><a href="trial.html">FREE TRIAL</a></li>
+                    </ul>
+                </div>
+
+            </div>
+            <!--END menu responsive-->
+
+
+
+            <div class="nicdark_section nicdark_position_relative">
+
+                <div class="nicdark_section nicdark_position_absolute">
+
+                    <!--start HEADER-->
+                    <div class="nicdark_container nicdark_clearfix nicdark_position_relative">
+
+                        <div class="grid grid_12 nicdark_display_none_all_responsive">
+
+                            <div class="nicdark_section nicdark_height_10"></div>
+
+                            <!--LOGO-->
+                            <a href="index.html"><img alt=""
+                                    class="nicdark_position_absolute nicdark_left_15 nicdark_top_20" width="170"
+                                    src="img/logos/mikeLogo2.png"></a>
+
+                            <div
+                                class="nicdark_navigation_5 nicdark_text_align_right nicdark_float_right nicdark_display_none_all_responsive">
+                                <ul>
+                                    <li><a href="index.html">HOME</a></li>
+                                    <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
+                                    <li><a href="classes.html">CLASSES</a></li>
+                                    <li><a href="contact.html">CONTACT</a></li>
+                                    <li><a href="trial.html">FREE TRIAL</a></li>
+                                </ul>
+                            </div>
+                            <div class="nicdark_section nicdark_height_10"></div>
+
+                        </div>
+
+                        <!--RESPONSIVE-->
+                        <div
+                            class="nicdark_width_50_percentage nicdark_text_align_center_all_iphone nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_display_none nicdark_display_block_responsive">
+                            <div class="nicdark_section nicdark_height_20"></div>
+                            <a href="index.html"><img alt=""
+                                    class="nicdark_position_absolute nicdark_left_15 nicdark_top_20" width="270"
+                                    src="img/logos/mikeLogo.png"></a>
+                        </div>
+                        <div
+                            class="nicdark_width_50_percentage nicdark_width_100_percentage_all_iphone nicdark_float_left nicdark_display_none nicdark_display_block_responsive">
+                            <div class="nicdark_section nicdark_height_20"></div>
+                            <div
+                                class="nicdark_float_right nicdark_width_100_percentage nicdark_text_align_right nicdark_text_align_center_all_iphone">
+                                <a class="nicdark_open_navigation_5_sidebar_content" href="#">
+                                    <img alt="" class="nicdark_margin_right_20" width="25"
+                                        src="img/icons/icon-menu-white.svg">
+                                </a>
+                            </div>
+                        </div>
+                        <!--RESPONSIVE-->
+
+                    </div>
+                    <!--end HEADER-->
+
+                </div>
+
+            </div>
+
+            <!-- Banner -->
+            <div class="nicdark_section nicdark_background_size_cover nicdark_background_position_center_bottom"
+                style="background-image:url(img/parallax/img39.jpg); min-height:200px;">
+                <div class="nicdark_section nicdark_bg_greydark_alpha_gradient_5"
+                    style="min-height:200px; display:flex; align-items:center; justify-content:center;">
+                    <div class="nicdark_container nicdark_clearfix" style="text-align:center; padding:40px 0;">
+                        <strong class="nicdark_color_white nicdark_font_size_40 nicdark_second_font nicdark_display_block">
+                            Ücretsiz Deneme Dersi
+                        </strong>
+                        <p class="nicdark_color_white" style="margin-top:8px; font-size:16px;">
+                            Birkaç adımda ücretsiz deneme dersinizi rezerve edin.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wizard area -->
+            <div class="nicdark_section nicdark_bg_white">
+                <div class="nicdark_section nicdark_height_40"></div>
+
+                <div class="trial-wizard" id="trial-wizard">
+
+                    <!-- Step indicator -->
+                    <div class="trial-steps">
+                        <div class="trial-step-indicator" id="trial-step-1">
+                            <div class="trial-step-circle">1</div>
+                            <div class="trial-step-label">Ders<br>Bilgisi</div>
+                        </div>
+                        <div class="trial-step-connector"></div>
+                        <div class="trial-step-indicator" id="trial-step-2">
+                            <div class="trial-step-circle">2</div>
+                            <div class="trial-step-label">Tarih &amp;<br>Saat</div>
+                        </div>
+                        <div class="trial-step-connector"></div>
+                        <div class="trial-step-indicator" id="trial-step-3">
+                            <div class="trial-step-circle">3</div>
+                            <div class="trial-step-label">İletişim</div>
+                        </div>
+                        <div class="trial-step-connector"></div>
+                        <div class="trial-step-indicator" id="trial-step-4">
+                            <div class="trial-step-circle">4</div>
+                            <div class="trial-step-label">Özet &amp;<br>Onay</div>
+                        </div>
+                    </div>
+
+                    <!-- Panel 1: Ders Bilgisi -->
+                    <div class="trial-panel" id="panel-1">
+                        <p class="trial-section-title">Enstrüman Seçin</p>
+                        <div id="trial-instrument-grid" class="trial-instrument-grid">
+                            <!-- JS renders cards here -->
+                        </div>
+
+                        <p class="trial-section-title">Öğrenci Yaşı</p>
+                        <div class="trial-age-row">
+                            <label for="trial-age">5</label>
+                            <input type="range" id="trial-age" min="5" max="80" value="18" step="1">
+                            <label for="trial-age">80</label>
+                            <output id="trial-age-output">18</output>
+                            <span style="font-size:13px; color:#888;">yaş</span>
+                        </div>
+                    </div>
+
+                    <!-- Panel 2: Tarih & Saat -->
+                    <div class="trial-panel" id="panel-2">
+                        <p class="trial-section-title">Tarih Seçin</p>
+                        <div id="trial-date-grid" class="trial-date-grid">
+                            <!-- JS renders date buttons here -->
+                        </div>
+
+                        <p class="trial-section-title">Saat Seçin</p>
+                        <div id="trial-slot-grid" class="trial-slot-grid">
+                            <!-- JS renders slot buttons here -->
+                        </div>
+                    </div>
+
+                    <!-- Panel 3: İletişim -->
+                    <div class="trial-panel" id="panel-3">
+                        <div class="trial-field-group">
+                            <label for="trial-name">Ad Soyad *</label>
+                            <input type="text" id="trial-name" name="name" placeholder="Adınız ve soyadınız" autocomplete="name">
+                            <span class="trial-error" id="trial-error-name"></span>
+                        </div>
+                        <div class="trial-field-group">
+                            <label for="trial-email">Email *</label>
+                            <input type="email" id="trial-email" name="email" placeholder="ornek@email.com" autocomplete="email">
+                            <span class="trial-error" id="trial-error-email"></span>
+                        </div>
+                        <div class="trial-field-group">
+                            <label for="trial-phone">Telefon *</label>
+                            <input type="tel" id="trial-phone" name="phone" placeholder="5xxxxxxxxx" autocomplete="tel">
+                            <span class="trial-error" id="trial-error-phone"></span>
+                        </div>
+                        <div class="trial-field-group">
+                            <label for="trial-note">Ek Not <span style="font-weight:400; color:#aaa;">(opsiyonel)</span></label>
+                            <textarea id="trial-note" name="note" rows="3" placeholder="Eklemek istediğiniz bir not varsa buraya yazabilirsiniz."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Panel 4: Özet & Onay -->
+                    <div class="trial-panel" id="panel-4">
+                        <p class="trial-section-title">Rezervasyon Özeti</p>
+                        <table class="trial-summary-table" id="trial-summary-table">
+                            <tr><td>Enstrüman</td><td id="sum-instrument">—</td></tr>
+                            <tr><td>Yaş</td><td id="sum-age">—</td></tr>
+                            <tr><td>Tarih</td><td id="sum-date">—</td></tr>
+                            <tr><td>Saat</td><td id="sum-time">—</td></tr>
+                            <tr><td>Ad Soyad</td><td id="sum-name">—</td></tr>
+                            <tr><td>Email</td><td id="sum-email">—</td></tr>
+                            <tr><td>Telefon</td><td id="sum-phone">—</td></tr>
+                            <tr><td>Ek Not</td><td id="sum-note">—</td></tr>
+                        </table>
+
+                        <!-- Hidden Formspree form -->
+                        <!-- TODO: replace YOUR_FORM_ID with the actual Formspree form ID -->
+                        <form id="trial-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" style="display:none;">
+                            <input type="hidden" id="hf-instrument" name="Enstrüman" value="">
+                            <input type="hidden" id="hf-age" name="Yaş" value="">
+                            <input type="hidden" id="hf-date" name="Tarih" value="">
+                            <input type="hidden" id="hf-time" name="Saat" value="">
+                            <input type="hidden" id="hf-name" name="Ad Soyad" value="">
+                            <input type="hidden" id="hf-email" name="Email" value="">
+                            <input type="hidden" id="hf-phone" name="Telefon" value="">
+                            <input type="hidden" id="hf-note" name="Ek Not" value="">
+                        </form>
+
+                        <p id="trial-submit-error"></p>
+                    </div>
+
+                </div>
+
+                <!-- Navigation buttons (outside wizard div so they stay visible) -->
+                <div class="trial-wizard trial-nav" id="trial-nav">
+                    <button type="button" id="trial-btn-back">← Geri</button>
+                    <button type="button" id="trial-btn-next">İleri →</button>
+                </div>
+
+                <!-- Success screen -->
+                <div class="trial-wizard trial-success" id="trial-success">
+                    <div class="trial-success-icon">🎉</div>
+                    <h2>Rezervasyonunuz Alındı!</h2>
+                    <p>Rezervasyonunuz alındı, 24 saat içinde dönüş yapacağız.</p>
+                    <div style="margin-top:28px;">
+                        <a class="nicdark_display_inline_block nicdark_text_align_center nicdark_box_sizing_border_box nicdark_color_white nicdark_bg_green nicdark_first_font nicdark_padding_10_20 nicdark_border_radius_3"
+                            href="index.html">Ana Sayfaya Dön</a>
+                    </div>
+                </div>
+
+                <div class="nicdark_section nicdark_height_60"></div>
+            </div>
+
+            <!-- Footer logo -->
+            <div class="nicdark_section nicdark_bg_greydark">
+                <div class="nicdark_container nicdark_clearfix">
+                    <div class="grid grid_12 nicdark_text_align_center">
+                        <div class="nicdark_section">
+                            <a href="index.html"><img alt="" width="200" class="" src="img/logos/mikeLogo.png"></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer copyright -->
+            <div class="nicdark_section nicdark_bg_greydark">
+                <div class="nicdark_container nicdark_clearfix nicdark_border_top_1_solid_greydark">
+                    <div class="grid grid_6 nicdark_text_align_center_responsive">
+                        <p class="nicdark_color_grey nicdark_font_size_14">© Copyright 2019 MikeAskew.com - Mike Askew
+                            School of Music</p>
+                    </div>
+                    <div
+                        class="grid grid_6 nicdark_text_align_right nicdark_text_align_center_responsive nicdark_border_top_1_solid_greydark_responsive nicdark_display_none_all_iphone">
+                        <div class="nicdark_navigation_copyright">
+                            <ul>
+                                <li><a href="index.html">HOME</a></li>
+                                <li><a href="aboutUs.html">ABOUT SCHOOL</a></li>
+                                <li><a href="classes.html">CLASSES</a></li>
+                                <li><a href="contact.html">CONTACT</a></li>
+                                <li><a href="trial.html">FREE TRIAL</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!--js-->
+    <script src="js/nicdark_plugins.js" type="text/javascript"></script>
+    <script src="js/toast.js" type="text/javascript"></script>
+    <script src="js/trial.js" type="text/javascript"></script>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Ayse Y.",
+    "avatar": "img/avatar/avatar-chef-1.png",
+    "rating": 5,
+    "text": "I've been studying piano with Mike for two years now and I feel so much better with every passing day. He creates a patient, understanding, and personalised programme for each student. Highly recommended!",
+    "instrument": "Piano",
+    "date": "2025-12-01"
+  },
+  {
+    "name": "Mehmet K.",
+    "avatar": "img/avatar/avatar-chef-2.png",
+    "rating": 5,
+    "text": "Thanks to the techniques I learned in guitar lessons, I made great progress in a short time. Mike is a wonderful teacher both theoretically and practically.",
+    "instrument": "Guitar",
+    "date": "2025-11-15"
+  },
+  {
+    "name": "Zeynep A.",
+    "avatar": "img/avatar/avatar-chef-3.png",
+    "rating": 5,
+    "text": "I started violin lessons six months ago. I had never touched a musical instrument before, but with Mike's guidance I can now play my own melodies. An amazing experience!",
+    "instrument": "Violin",
+    "date": "2025-10-20"
+  },
+  {
+    "name": "Can B.",
+    "avatar": "img/avatar/avatar-chef-4.png",
+    "rating": 4,
+    "text": "Thanks to the rhythm techniques I learned in drum lessons, I started a band with my friends. Mike's fun and engaging class atmosphere always keeps my motivation high.",
+    "instrument": "Drums",
+    "date": "2025-09-05"
+  },
+  {
+    "name": "Selin T.",
+    "avatar": "img/avatar/avatar-chef-5.png",
+    "rating": 5,
+    "text": "I learned how to use my voice correctly in vocal lessons. Mike tailors the programme to each student's level and keeps you motivated throughout. A fantastic teacher!",
+    "instrument": "Voice",
+    "date": "2025-08-18"
+  }
+]
